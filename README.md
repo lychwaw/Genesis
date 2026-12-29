@@ -19,3 +19,11 @@ These are rule-based agents. Their names, jobs and behaviours are fictional. The
 Before running compare.py, predict what happens to Theo if buyers without hunger offer R65 instead of R55. In village.py look for the offer calculation. Change only 55 in that line, run the comparison, then restore it. Why might he still lose a sale even when the bid meets his minimum? Follow the sorted quotes. Try writing a test for this case.
 
 For a SQL challenge, open GenesisLab/village.sqlite next to main.py. Each restart records a new run. Find the two sellers who made no sales in the baseline using snapshots and a LEFT JOIN against ledger. Include sellers even if there is no matching payment. Compare your query with compare.py. That script uses temporary in-memory runs. The desktop log is saved locally and can be removed after closing the app.
+
+## Inspect a sale
+
+Using seed 42 with adaptive prices off, press +1 day twice, then Inspect trades and First. Day 1 has no buyers because everyone starts with a meal. Day 2 opens with Ava. Check her R55 limit against Theo's minimum. What would happen if he lowered his floor to R55 while keeping the same asking price?
+
+Read the Price and Score columns separately. The buyer pays the lower of the bid and the asking price, provided the seller accepts. Each previous purchase from that seller reduces the ranking score by three points, up to twelve. Equal best scores trigger a seeded draw. Only sellers with surplus stock appear. Use the arrow keys to follow the remaining buyers. Close the inspector and press Play to resume.
+
+The decisions table stores the day's available offers as JSON, including unsuccessful bids. This lets you compare what buyers could choose with the final payments recorded in ledger. Earlier runs made before this feature have no decisions saved.

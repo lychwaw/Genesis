@@ -60,6 +60,8 @@ class App:
         self.play=button(controls,'Play',self.toggle,True);self.play.pack(side='left',pady=8,padx=4)
         self.next=button(controls,'+1 day',self.advance); self.next.pack(side='left',padx=3)
         self.fast=button(controls,'1x',self.accelerate);self.fast.pack(side='left',padx=3)
+        self.inspect=button(controls,'Inspect trades',self.inspect_trades)
+        self.inspect.pack(side='left',padx=6)
         self.shocks=[]
         for title,key in [('Lottery +R10k','Windfall'),('5-day drought','Drought')]:
             b=button(controls,title,lambda k=key:self.advance(k));b.pack(side='right',padx=5)
@@ -137,6 +139,7 @@ class App:
 
     def refresh(self):
         v=self.v
+        self.inspect.config(state='normal' if v.decisions else 'disabled')
         self.day.config(text=f'Day {v.day:02} / 30')
         self.detail()
         for msg in reversed(v.events): self.log.insert(0,f'D{v.day:02}   {msg}')
@@ -145,6 +148,13 @@ class App:
         for b in [self.next,*self.shocks]: b.config(state='disabled' if v.day==30 else 'normal')
         if v.day==30:
             self.live=False;self.play.config(text='Run again')
+
+    def inspect_trades(self):
+        if not self.v.decisions:
+            return
+        if self.live:
+            self.toggle()
+        self.viewer = TradeViewer(self.root,self.v.decisions)
 
     def advance(self,shock=''):
         if self.v.day==0:
@@ -199,6 +209,80 @@ class App:
             rect(-24,-62,48,18,GOLD if i==self.selected else ink)
             c.create_text(x,y-53,text=p.name,fill=ink if i==self.selected else FG,font=('Segoe UI',9,'bold'),tags='sprite')
         self.root.after(40,self.tick)
+
+class TradeViewer:
+    """Review the market as each buyer saw it, including failed purchases."""
+    def __init__(self,root,decisions):
+        self.decisions=decisions
+        self.index=len(decisions)-1
+        win=self.window=tk.Toplevel(root,bg=BG)
+        win.title('Genesis   /   Trade inspector')
+        win.transient(root)
+        win.resizable(False,False)
+        win.geometry(f'+{root.winfo_rootx()+90}+{root.winfo_rooty()+90}')
+        nav=frame(win)
+        nav.pack(fill='x',padx=20,pady=14)
+        self.count=label(nav,'',11,MUTED,True)
+        self.count.pack(side='left')
+        button(nav,'Close',win.destroy).pack(side='right')
+        self.next=button(nav,'Next',lambda:self.show(self.index+1))
+        self.prev=button(nav,'Previous',lambda:self.show(self.index-1))
+        for btn in (self.next,self.prev):
+            btn.pack(side='right',padx=4)
+        button(nav,'First',lambda:self.show(0)).pack(side='right',padx=4)
+        self.title=label(win,'',17,GREEN,True)
+        self.title.pack(anchor='w',padx=20)
+        self.grid=frame(win,PANEL)
+        self.grid.pack(padx=20,pady=12,fill='x')
+        self.note=label(win,'',11,FG,wraplength=670,justify='left')
+        self.note.pack(anchor='w',padx=20,pady=(0,8))
+        label(win,'Lowest score wins. Trust lowers the score, but the buyer pays the agreed price.',
+              10,MUTED).pack(anchor='w',padx=20,pady=(0,16))
+        win.bind('<Left>',lambda e:self.show(self.index-1))
+        win.bind('<Right>',lambda e:self.show(self.index+1))
+        win.bind('<Escape>',lambda e:win.destroy())
+        self.show(self.index)
+        win.grab_set()
+        win.focus_set()
+
+    def show(self,index):
+        if not 0<=index<len(self.decisions):
+            return
+        self.index=index
+        trade=self.decisions[index]
+        self.prev.config(state='normal' if index else 'disabled')
+        self.next.config(state='normal' if index+1<len(self.decisions) else 'disabled')
+        self.count.config(text=f"DAY {trade['day']:02}     /     BUYER {index+1} OF {len(self.decisions)}")
+        self.title.config(text=f"{trade['buyer']} offered up to R{trade['bid']}")
+        for widget in self.grid.winfo_children():
+            widget.destroy()
+
+        def row(n,values,color):
+            for col,(value,width) in enumerate(zip(values,[10,7,8,8,8,8,15])):
+                cell=label(self.grid,str(value),10,color,True,width=width,anchor='w')
+                cell.grid(row=n,column=col,padx=5,pady=6)
+
+        row(0,['Seller','Ask','Floor','Price','Trust','Score','Result'],MUTED)
+        offers=trade['offers']
+        winner=next((o for o in offers if o['name']==trade['winner']),None)
+        message='No one had a spare meal.' if not offers else 'Every seller required more than the bid.'
+        if winner:
+            ties=sum(o['score']==winner['score'] for o in offers)
+            message=f"{winner['name']} sold a meal for R{winner['price']}. "
+            message+=f'{ties} sellers tied for best score. A seeded random draw picked the winner.' if ties>1 else 'This seller had the lowest score.'
+        for n,o in enumerate(offers,1):
+            if o is winner:
+                result,color='Sold',GREEN
+            elif o['score'] is None:
+                result,color='Bid too low',GOLD
+            elif o['score']==winner['score']:
+                result,color='Lost tie',FG
+            else:
+                result,color='Higher score',FG
+            row(n,[o['name'],f"R{o['ask']}",f"R{o['floor']}",
+                   '-' if o['price'] is None else f"R{o['price']}",o['bonus'],
+                   '-' if o['score'] is None else o['score'],result],color)
+        self.note.config(text=message)
 
 if __name__=='__main__':
     root=tk.Tk()

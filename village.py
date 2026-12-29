@@ -23,6 +23,7 @@ class Resident:
     missed: int = 0
     discount: int = 0
     sales: int = 0
+    ask: int = 0
     floor: int = 0
     action: str = "Exploring"
     reason: str = "One meal in the pantry. Tomorrow the market opens."
@@ -48,6 +49,7 @@ class Village:
         self.seed, self.day, self.dry = seed, 0, 0
         self.people = [Resident(*r) for r in ROSTER]
         self.events = ["Ten neighbours arrived with R1,000 each."]
+        self.decisions = []
         self.db = sqlite3.connect(path)
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, seed INT, adaptive INT);
@@ -55,6 +57,8 @@ class Village:
         meals INT, hunger INT, energy INT, detail TEXT, PRIMARY KEY(run,day,name));
         CREATE TABLE IF NOT EXISTS ledger(run INT, day INT, payer TEXT, payee TEXT,
         amount INT, reason TEXT);
+        CREATE TABLE IF NOT EXISTS decisions(run INT, day INT, buyer TEXT, bid INT,
+        winner TEXT, offers TEXT, PRIMARY KEY(run,day,buyer));
         """)
         self.run = self.db.execute("INSERT INTO runs(seed,adaptive) VALUES(?,?)",(seed,adaptive)).lastrowid
         self.save()
@@ -115,19 +119,26 @@ class Village:
         buyers.sort(key=lambda p:-p.hunger)
         for b in buyers:
             sellers = [s for s in self.people if s.meals>1]
-            if not sellers:
-                break
+            offer = min(b.cash, 55 + b.hunger + (30 if self.dry else 0))
             quotes = []
+            offers = []
             for s in sellers:
-                ask = s.ask
-                offer = min(b.cash, 55 + b.hunger + (30 if self.dry else 0))
-                floor = s.floor
-                if offer >= floor:
-                    price = min(ask,offer)
-                    quotes.append((price-min(12,3*b.trust.get(s.name,0)),rng.random(),price,s))
-            if not quotes:
+                bonus = min(12,3*b.trust.get(s.name,0))
+                price = min(s.ask,offer) if offer >= s.floor else None
+                score = price - bonus if price is not None else None
+                offers.append(dict(name=s.name, ask=s.ask, floor=s.floor,
+                                   price=price, bonus=bonus, score=score))
+                if score is not None:
+                    quotes.append((score,rng.random(),price,s))
+            # Capture the actual choices before stock and relationships change.
+            best = min(quotes, default=None, key=lambda q:q[:2])
+            winner = best[3].name if best else None
+            self.decisions.append(dict(day=day,buyer=b.name,bid=offer,winner=winner,offers=offers))
+            self.db.execute("INSERT INTO decisions VALUES(?,?,?,?,?,?)",
+                            (self.run,day,b.name,offer,winner,json.dumps(offers)))
+            if not best:
                 continue
-            _,_,price,s = min(quotes)
+            _,_,price,s = best
             self.pay(b,s,price,"Meal")
             b.meals += 1
             s.meals -= 1

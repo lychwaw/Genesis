@@ -46,3 +46,29 @@ class Checks(unittest.TestCase):
                     diff=v.db.execute("""select sum(case when payee=? then amount else -amount end)
                         from ledger where payer=? or payee=?""",(p.name,p.name,p.name)).fetchone()[0]
                     self.assertEqual(p.cash,1000+diff)
+
+    def test_inspector_matches_ledger(self):
+        v=self.model(adaptive=True)
+        for i in range(30):
+            v.step('Drought' if i==5 else '')
+        expected=[]
+        for d in v.decisions:
+            eligible=[o for o in d['offers'] if o['floor']<=d['bid']]
+            if not eligible:
+                self.assertIsNone(d['winner'])
+                continue
+            w=next(o for o in eligible if o['name']==d['winner'])
+            self.assertEqual(w['score'],min(o['score'] for o in eligible))
+            expected.append((d['day'],d['buyer'],w['name'],w['price']))
+        actual=v.db.execute("SELECT day,payer,payee,amount FROM ledger WHERE reason='Meal' ORDER BY rowid").fetchall()
+        self.assertEqual(expected,actual)
+        self.assertEqual(len(v.decisions),v.db.execute('SELECT COUNT(*) FROM decisions').fetchone()[0])
+
+    def test_empty_market(self):
+        v=self.model()
+        for p in v.people:
+            p.job='Teacher'
+            p.meals=0
+        v.step()
+        self.assertEqual(len(v.decisions),10)
+        self.assertTrue(all(not d['offers'] and not d['winner'] for d in v.decisions))
