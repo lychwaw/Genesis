@@ -78,7 +78,10 @@ class Village:
         self.db.execute("INSERT INTO ledger VALUES(?,?,?,?,?,?)",
             (self.run,self.day,src.name if src else "Town",dst.name if dst else "Town",amount,why))
 
-    def step(self, shock="", target=0):
+    def step(self, shock="", target=0, *, bakery_price=None):
+        """A posted price, when supplied, replaces both ask and floor for Theo."""
+        if bakery_price is not None and (type(bakery_price) is not int or bakery_price < 1):
+            raise ValueError("The bakery must post a positive whole-rand price.")
         if self.day >= 30:
             return False
         self.day += 1
@@ -114,6 +117,8 @@ class Village:
             ask = {"Generous":45,"Cautious":60,"Ambitious":80}[s.trait]
             s.ask = max(35, ask - s.discount) + (35 if self.dry else 0)
             s.floor = 0 if s.trait=="Generous" else s.ask-15
+            if s.name == "Theo" and bakery_price is not None:
+                s.ask = s.floor = bakery_price
         buyers = [p for p in self.people if not p.meals]
         rng.shuffle(buyers)
         buyers.sort(key=lambda p:-p.hunger)

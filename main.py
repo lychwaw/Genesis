@@ -43,6 +43,8 @@ class App:
         label(head,'   /   Village lab   /   Rule-based agents',11,MUTED).pack(side='left')
         for txt,cmd in [('New seed',self.new),('Restart',self.reset)]:
             button(head,txt,cmd).pack(side='right',padx=4)
+        self.duel=button(head,'You vs Theo',self.open_bakery,True)
+        self.duel.pack(side='right',padx=6)
         self.seedtext=label(head,'',10,MUTED)
         self.seedtext.pack(side='right',padx=10)
         self.mode=tk.Checkbutton(head,text='Adaptive prices',variable=self.adapt,bg=BG,fg=FG,
@@ -92,6 +94,12 @@ class App:
         self.log.pack(fill='x',pady=(4,0))
         self.reset()
         self.tick()
+
+    def open_bakery(self):
+        from bakery_view import BakeryWindow
+        if self.live:
+            self.toggle()
+        self.bakery = BakeryWindow(self.root, self.seed.get())
 
     def new(self):
         self.seed.set(self.seed.get()+1)
@@ -289,5 +297,6 @@ if __name__=='__main__':
     folder=Path(sys.argv[0]).resolve().parent/'GenesisLab'
     folder.mkdir(exist_ok=True)
     app=App(root,str(folder/'village.sqlite'))
+    if '--bakery' in sys.argv:
+        root.after(150, app.open_bakery)
     root.mainloop()
-
