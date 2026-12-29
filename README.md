@@ -2,6 +2,32 @@
 
 Extract the ZIP into a writable folder. Run python main.py from that folder or double-click Play.cmd on Windows. Use Python 3.11+ with Tk and SQLite. No API key, network or pip packages are needed. Only the optional art generator uses Pillow.
 
+## Can the village eat better while a farmer goes hungry?
+
+Over 30 days, ten simulated residents grow, trade and eat food. Under fixed pricing, sellers keep their usual terms. With adaptive pricing, a seller with surplus stock increases tomorrow's discount by R10 after a day without sales and cuts it by R5 after selling. Discounts stay between R0 and R45. Both policies face the same drought rules.
+
+Each row below compares 100 pairs of villages using seeds 0 through 99. The meal counts are mean total missed meals per village across all 30 days. The final column counts pairs where the village improved but at least one resident missed more meals.
+
+| Conditions | Fixed | Adaptive | Village improved | Someone lost out |
+| --- | ---: | ---: | ---: | ---: |
+| Normal harvest | 29.33 | 0.00 | 100/100 | 0/100 |
+| Drought on days 10 to 14 | 52.81 | 32.89 | 100/100 | 77/100 |
+
+In the first drought pair, Kofi ended with R945 instead of R385, yet missed two dinners instead of one. Count both money and meals before deciding who benefited.
+
+### Reproduce the comparison
+
+Run from the project folder with Python 3.11 or later and SQLite JSON support. These figures were generated with Python 3.14. CSV export requires a new filename. Leave out the CSV option to print only the summary.
+
+```sh
+python pricing.py --runs 100 --csv normal.csv
+python pricing.py --runs 100 --drought-day 10 --csv drought.csv
+python compare.py --seed 0 --drought-day 10
+python -m unittest -v
+```
+
+Each pair starts with the same seed. Different actions can change which random draws each resident receives. The results describe this particular model and seed range. They do not establish how real markets respond to drought. A next experiment could assign separate random streams to harvests, wages and buyer choices.
+
 ## First experiment
 
 1. Leave seed 42 and adaptive prices off. Select Theo. Press Play and use 5x speed. Watch his wallet and memories. Sold is the number of sales today. Floor is the lowest offer a seller accepts.
