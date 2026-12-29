@@ -1,0 +1,155 @@
+"""A repeatable agent-based food market. One tick is one day."""
+from dataclasses import dataclass, field, asdict
+from random import Random
+import json, sqlite3
+
+ROSTER = [
+    ("Zola","Farmer","Generous"), ("Theo","Baker","Ambitious"),
+    ("Ava","Medic","Cautious"), ("Kofi","Farmer","Ambitious"),
+    ("Lulu","Artist","Generous"), ("Sam","Builder","Cautious"),
+    ("Pia","Farmer","Cautious"), ("Leo","Tailor","Ambitious"),
+    ("Nia","Baker","Generous"), ("Max","Teacher","Cautious")
+]
+
+@dataclass
+class Resident:
+    name: str
+    job: str
+    trait: str
+    cash: int = 1000
+    meals: int = 1
+    energy: int = 85
+    hunger: int = 0
+    missed: int = 0
+    discount: int = 0
+    sales: int = 0
+    floor: int = 0
+    action: str = "Exploring"
+    reason: str = "One meal in the pantry. Tomorrow the market opens."
+    trust: dict = field(default_factory=dict)
+    memory: list = field(default_factory=list)
+
+    def remember(self, day, message):
+        self.memory = [f"D{day}   {message}"] + self.memory[:19]
+
+    def choose(self, rng):
+        threshold = {"Cautious":42, "Ambitious":19, "Generous":32}[self.trait]
+        if self.energy <= threshold and (self.meals or self.cash >= 100):
+            return "Rest", f"Energy at {self.energy}. My rest threshold is {threshold}."
+        if self.job in ("Farmer","Baker"):
+            return "Produce", "I can sell extra meals to my neighbours."
+        if self.trait == "Generous" and self.cash > 1200 and rng.random()<.35:
+            return "Volunteer", "I have savings. I'll cook for the village."
+        return "Work", "I need wages for food and rent."
+
+class Village:
+    def __init__(self, seed=42, path=":memory:", adaptive=False):
+        self.adaptive = adaptive
+        self.seed, self.day, self.dry = seed, 0, 0
+        self.people = [Resident(*r) for r in ROSTER]
+        self.events = ["Ten neighbours arrived with R1,000 each."]
+        self.db = sqlite3.connect(path)
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, seed INT, adaptive INT);
+        CREATE TABLE IF NOT EXISTS snapshots(run INT, day INT, name TEXT, cash INT,
+        meals INT, hunger INT, energy INT, detail TEXT, PRIMARY KEY(run,day,name));
+        CREATE TABLE IF NOT EXISTS ledger(run INT, day INT, payer TEXT, payee TEXT,
+        amount INT, reason TEXT);
+        """)
+        self.run = self.db.execute("INSERT INTO runs(seed,adaptive) VALUES(?,?)",(seed,adaptive)).lastrowid
+        self.save()
+
+    def save(self):
+        self.db.executemany("INSERT INTO snapshots VALUES(?,?,?,?,?,?,?,?)",
+            [(self.run,self.day,p.name,p.cash,p.meals,p.hunger,p.energy,json.dumps(asdict(p)))
+             for p in self.people])
+        self.db.commit()
+
+    def pay(self, src, dst, amount, why):
+        if src:
+            assert src.cash >= amount >= 0
+            src.cash -= amount
+        if dst:
+            dst.cash += amount
+        self.db.execute("INSERT INTO ledger VALUES(?,?,?,?,?,?)",
+            (self.run,self.day,src.name if src else "Town",dst.name if dst else "Town",amount,why))
+
+    def step(self, shock="", target=0):
+        if self.day >= 30:
+            return False
+        self.day += 1
+        day = self.day
+        self.events = []
+        rng = Random(self.seed * 100 + day)
+        if shock == "Drought":
+            self.dry = 5
+        elif shock == "Windfall":
+            p = self.people[target]
+            self.pay(None,p,10000,"Windfall")
+            self.events.append(f"{p.name} won R10,000 in the lottery.")
+            p.remember(day,"Won R10,000.")
+        if self.dry:
+            self.events.append(f"Drought! Reduced harvest for {self.dry} more day(s) including today.")
+        for p in self.people:
+            p.action,p.reason = p.choose(rng)
+            if p.action == "Rest":
+                p.energy = min(100,p.energy+55)
+            else:
+                p.energy = max(0,p.energy-18)
+                if p.action == "Work":
+                    self.pay(None,p,rng.randint(80,130),"Wages")
+                elif p.action == "Volunteer":
+                    p.meals += 2
+                else:
+                    p.meals += rng.randint(0,1) if self.dry else rng.randint(2,4)
+            self.pay(p,None,min(35,p.cash),"Rent")
+        # Hungriest first, random ties. Repeat customers slightly prefer familiar sellers.
+        offered = [s for s in self.people if s.meals>1]
+        for s in self.people:
+            s.sales = 0
+            ask = {"Generous":45,"Cautious":60,"Ambitious":80}[s.trait]
+            s.ask = max(35, ask - s.discount) + (35 if self.dry else 0)
+            s.floor = 0 if s.trait=="Generous" else s.ask-15
+        buyers = [p for p in self.people if not p.meals]
+        rng.shuffle(buyers)
+        buyers.sort(key=lambda p:-p.hunger)
+        for b in buyers:
+            sellers = [s for s in self.people if s.meals>1]
+            if not sellers:
+                break
+            quotes = []
+            for s in sellers:
+                ask = s.ask
+                offer = min(b.cash, 55 + b.hunger + (30 if self.dry else 0))
+                floor = s.floor
+                if offer >= floor:
+                    price = min(ask,offer)
+                    quotes.append((price-min(12,3*b.trust.get(s.name,0)),rng.random(),price,s))
+            if not quotes:
+                continue
+            _,_,price,s = min(quotes)
+            self.pay(b,s,price,"Meal")
+            b.meals += 1
+            s.meals -= 1
+            s.sales += 1
+            b.trust[s.name] = b.trust.get(s.name,0)+1
+            b.remember(day,f"{s.name} sold me a meal for R{price}.")
+            s.remember(day,f"Sold {b.name} a meal for R{price}.")
+            self.events.append(f"{b.name} paid {s.name} R{price} for a meal.")
+        for p in self.people:
+            if p.meals:
+                p.meals -= 1
+                p.hunger = max(0,p.hunger-20)
+            else:
+                p.hunger = min(100,p.hunger+25)
+                p.missed += 1
+                p.remember(day,"Missed dinner.")
+                self.events.insert(1 if self.dry else 0,f"{p.name} went hungry tonight.")
+            p.meals = min(p.meals,4)
+        if self.adaptive:
+            for s in offered:
+                s.discount = max(0,min(45,s.discount+(-5 if s.sales else 10)))
+        self.dry = max(0,self.dry-1)
+        self.events.append(f"Day {day} closed with {sum(p.meals for p in self.people)} stored meals.")
+        self.save()
+        return True

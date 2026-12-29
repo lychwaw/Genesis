@@ -1,0 +1,21 @@
+# Project Genesis | Village lab
+
+Extract the ZIP into a writable folder. Run python main.py from that folder or double-click Play.cmd on Windows. Use Python 3.11+ with Tk and SQLite. No API key, network or pip packages are needed. Only the optional art generator uses Pillow.
+
+## First experiment
+
+1. Leave seed 42 and adaptive prices off. Select Theo. Press Play and use 5x speed. Watch his wallet and memories. Sold is the number of sales today. Floor is the lowest offer a seller accepts.
+2. Restart under the same seed. Tick Adaptive prices before pressing Play. Compare day 30. New seed changes the random draws. Each shock button also advances a day. Lottery pays the selected resident. Drought cuts production and raises prices for five days including today.
+3. Run python compare.py for the full fixed and adaptive sales table. Run python -m unittest -v for accounting, reproducibility, rent, pricing and drought checks.
+
+## How one day works
+
+Read Resident.choose in village.py first. Then follow Village.step from work or rest to R35 rent, trading, dinner and price adjustment. Town wages and lottery winnings enter from outside. Rent leaves the village. A sale only transfers money. Hunger affects offers and priority. Repeated trades give a familiar seller a small preference. Surplus above four meals expires after dinner.
+
+These are rule-based agents. Their names, jobs and behaviours are fictional. The map movement illustrates activity and does not determine trades. No residents die. The outcome measures missed meals. The town can pay unlimited wages, rent stops at zero and there is no debt. Matching seeds repeat a run with the same settings and inputs. Changing rules can change the number and order of random draws. One run cannot predict a real economy.
+
+## Your first change
+
+Before running compare.py, predict what happens to Theo if buyers without hunger offer R65 instead of R55. In village.py look for the offer calculation. Change only 55 in that line, run the comparison, then restore it. Why might he still lose a sale even when the bid meets his minimum? Follow the sorted quotes. Try writing a test for this case.
+
+For a SQL challenge, open GenesisLab/village.sqlite next to main.py. Each restart records a new run. Find the two sellers who made no sales in the baseline using snapshots and a LEFT JOIN against ledger. Include sellers even if there is no matching payment. Compare your query with compare.py. That script uses temporary in-memory runs. The desktop log is saved locally and can be removed after closing the app.
