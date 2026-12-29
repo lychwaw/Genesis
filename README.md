@@ -2,6 +2,8 @@
 
 Extract the ZIP into a writable folder. Run python main.py from that folder or double-click Play.cmd on Windows. Use Python 3.11+ with Tk and SQLite. No API key, network or pip packages are needed. Only the optional art generator uses Pillow.
 
+[Engineering log](ENGINEERING_LOG.md) · Playtests, fixes and open design questions
+
 ## You vs Theo
 
 Open **You vs Theo** in the top bar. Pick a price for your first loaf. On seed 42, try R80 and read Ava's reply. Choose a new price each day or hold it until the end. Restart repeats the seed. To try a different seed, exit and use **New seed** in the main window.
