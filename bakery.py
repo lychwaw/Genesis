@@ -1,10 +1,36 @@
 """Two independent villages. One player, one online price learner."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from random import Random
 from math import log, sqrt
 
 from village import Village
 
 PRICES = (35, 45, 55, 65, 80)
+
+
+@dataclass(frozen=True)
+class Market:
+    day: int
+    drought: bool
+    stock: int
+    budgets: tuple[int, ...]
+    rivals: tuple[tuple[str, int], ...]
+    regulars: int
+
+    def can_pay(self, price):
+        return sum(bid >= price for bid in self.budgets)
+
+    def headline(self):
+        if not self.stock:
+            return "No spare bread today. The bakery keeps one loaf for dinner."
+        if not self.budgets:
+            return "Everyone has dinner. No one is shopping today."
+        if not self.can_pay(min(PRICES)):
+            return "Even the lowest price is above every buyer's limit."
+        if not self.rivals:
+            return "You're the only seller with food to spare today."
+        name, ask = min(self.rivals, key=lambda r: r[1])
+        return f"{name} asks R{ask}, the lowest rival price. Sellers may take less. Loyalty can break a price advantage."
 
 
 class PriceLearner:
@@ -43,6 +69,7 @@ class Receipt:
     missed: int
     exchange: tuple[str, str]
     had_stock_at_market: bool
+    opening_stock: int
 
 
 def sell(village, price, shock):
@@ -67,7 +94,7 @@ def sell(village, price, shock):
         break
     had_stock = any(q["name"] == "Theo" for d in today for q in d["offers"])
     return Receipt(price, len(sales), price * len(sales),
-                   sum(p.missed for p in village.people), speech, had_stock)
+                   sum(p.missed for p in village.people), speech, had_stock, village.bakery_stock)
 
 
 class Duel:
@@ -80,6 +107,28 @@ class Duel:
             market.step()
         self.learner = PriceLearner()
         self.rounds = []
+
+    def market(self):
+        """Project the next morning without advancing the clock or choosing a price."""
+        day = self.player.day + 1
+        if day > 30:
+            return None
+        dry = bool(self.player.dry or day == 10)
+        people = [replace(p) for p in self.player.people]
+
+        def projected_payment(src, dst, amount, reason):
+            if src:
+                src.cash -= amount
+            if dst:
+                dst.cash += amount
+
+        Village.prepare_market(people, Random(self.seed * 100 + day), dry, projected_payment)
+        buyers = [p for p in people if not p.meals]
+        stock = next(p.meals for p in people if p.name == "Theo")
+        return Market(day, dry, max(0, stock - 1),
+                      tuple(sorted(Village.bid(p, dry) for p in buyers)),
+                      tuple((p.name, p.ask) for p in people if p.name != "Theo" and p.meals > 1),
+                      sum(bool(p.trust.get("Theo")) for p in buyers))
 
     def play(self, price):
         if self.player.day >= 30:

@@ -78,6 +78,34 @@ class Village:
         self.db.execute("INSERT INTO ledger VALUES(?,?,?,?,?,?)",
             (self.run,self.day,src.name if src else "Town",dst.name if dst else "Town",amount,why))
 
+    @staticmethod
+    def prepare_market(people, rng, dry, pay, bakery_price=None):
+        """Apply work, harvest, rent and posted prices before any buyer acts."""
+        for p in people:
+            p.action,p.reason = p.choose(rng)
+            if p.action == "Rest":
+                p.energy = min(100,p.energy+55)
+            else:
+                p.energy = max(0,p.energy-18)
+                if p.action == "Work":
+                    pay(None,p,rng.randint(80,130),"Wages")
+                elif p.action == "Volunteer":
+                    p.meals += 2
+                else:
+                    p.meals += rng.randint(0,1) if dry else rng.randint(2,4)
+            pay(p,None,min(35,p.cash),"Rent")
+        for s in people:
+            s.sales = 0
+            ask = {"Generous":45,"Cautious":60,"Ambitious":80}[s.trait]
+            s.ask = max(35, ask - s.discount) + (35 if dry else 0)
+            s.floor = 0 if s.trait=="Generous" else s.ask-15
+            if s.name == "Theo" and bakery_price is not None:
+                s.ask = s.floor = bakery_price
+
+    @staticmethod
+    def bid(buyer, dry):
+        return min(buyer.cash, 55 + buyer.hunger + (30 if dry else 0))
+
     def step(self, shock="", target=0, *, bakery_price=None):
         """A posted price, when supplied, replaces both ask and floor for Theo."""
         if bakery_price is not None and (type(bakery_price) is not int or bakery_price < 1):
@@ -97,34 +125,16 @@ class Village:
             p.remember(day,"Won R10,000.")
         if self.dry:
             self.events.append(f"Drought! Reduced harvest for {self.dry} more day(s) including today.")
-        for p in self.people:
-            p.action,p.reason = p.choose(rng)
-            if p.action == "Rest":
-                p.energy = min(100,p.energy+55)
-            else:
-                p.energy = max(0,p.energy-18)
-                if p.action == "Work":
-                    self.pay(None,p,rng.randint(80,130),"Wages")
-                elif p.action == "Volunteer":
-                    p.meals += 2
-                else:
-                    p.meals += rng.randint(0,1) if self.dry else rng.randint(2,4)
-            self.pay(p,None,min(35,p.cash),"Rent")
-        # Hungriest first, random ties. Repeat customers slightly prefer familiar sellers.
+        self.prepare_market(self.people, rng, self.dry, self.pay, bakery_price)
         offered = [s for s in self.people if s.meals>1]
-        for s in self.people:
-            s.sales = 0
-            ask = {"Generous":45,"Cautious":60,"Ambitious":80}[s.trait]
-            s.ask = max(35, ask - s.discount) + (35 if self.dry else 0)
-            s.floor = 0 if s.trait=="Generous" else s.ask-15
-            if s.name == "Theo" and bakery_price is not None:
-                s.ask = s.floor = bakery_price
+        self.bakery_stock = next((s.meals - 1 for s in offered if s.name == "Theo"), 0)
+        # Hungriest first, random ties. Repeat customers slightly prefer familiar sellers.
         buyers = [p for p in self.people if not p.meals]
         rng.shuffle(buyers)
         buyers.sort(key=lambda p:-p.hunger)
         for b in buyers:
             sellers = [s for s in self.people if s.meals>1]
-            offer = min(b.cash, 55 + b.hunger + (30 if self.dry else 0))
+            offer = self.bid(b, self.dry)
             quotes = []
             offers = []
             for s in sellers:

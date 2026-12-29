@@ -52,3 +52,42 @@ class BakeryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 game.play(price)
         self.assertEqual((game.player.day, game.cpu.day), (1, 1))
+
+    def test_preview_matches_the_market_without_trading(self):
+        game = self.duel()
+        for day in range(2, 31):
+            village = game.player
+            before = (repr(village.people), village.day, village.db.total_changes,
+                      len(village.decisions), village.dry)
+            market = game.market()
+            self.assertEqual(market, game.market())
+            self.assertEqual(before, (repr(village.people), village.day, village.db.total_changes,
+                                     len(village.decisions), village.dry))
+            self.assertEqual(market.day, day)
+            self.assertEqual(market.drought, 10 <= day <= 14)
+            receipt = game.play(PRICES[day % 5])[0]
+            self.assertEqual(receipt.opening_stock, market.stock)
+            self.assertLessEqual(receipt.sold, market.stock)
+            self.assertLessEqual(receipt.sold, market.can_pay(receipt.price))
+            trades = [d for d in village.decisions if d['day'] == day]
+            self.assertEqual(tuple(sorted(d['bid'] for d in trades)), market.budgets)
+            if trades:
+                rivals = tuple((q['name'], q['ask']) for q in trades[0]['offers']
+                               if q['name'] != 'Theo')
+                self.assertEqual(rivals, market.rivals)
+        self.assertIsNone(game.market())
+
+    def test_budgets_are_not_guaranteed_sales(self):
+        game = self.duel()
+        market = game.market()
+        self.assertEqual(market.can_pay(55), 5)
+        self.assertEqual(market.can_pay(65), 0)
+        self.assertLess(game.play(55)[0].sold, market.can_pay(55))
+
+    def test_stockout_keeps_dinner(self):
+        game = self.duel()
+        theo = next(p for p in game.player.people if p.name == 'Theo')
+        theo.meals, theo.energy = 1, 0
+        self.assertEqual(game.market().stock, 0)
+        self.assertEqual(game.play(35)[0].sold, 0)
+        self.assertEqual(theo.missed, 0)

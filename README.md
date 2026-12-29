@@ -6,6 +6,10 @@ Extract the ZIP into a writable folder. Run python main.py from that folder or d
 
 Open **You vs Theo** in the top bar. Pick a price for your first loaf. On seed 42, try R80 and read Ava's reply. Choose a new price each day or hold it until the end. Restart repeats the seed. To try a different seed, exit and use **New seed** in the main window.
 
+Read the morning market before choosing. The five numbers show your surplus after reserving dinner, shoppers who need food, their spending limits, the average asking price across rival sellers and how many shoppers previously bought from you. Each price shows how many shoppers can pay it. They can still buy elsewhere. Dim prices are allowed, even when nobody can afford them. When a sale is impossible at every price, use Next day.
+
+The cards above the chart describe the last completed day. Sold 2/5 means two of five available loaves sold. The morning panel projects the next day's wages, rent and harvest on copies of the residents. It stops before anyone buys.
+
 Two independent villages start with identical conditions. Day 1 uses each resident's starting meal. From day 2 you set a take-it-or-leave-it price for one bakery. The other village's baker uses UCB1, a learning algorithm that tries each price and then favours both high average revenue and underexplored prices. It skips learning on days without an opportunity to sell. It never sees your prices or sales. The competing shops in each village use the original fixed rules.
 
 Both villages experience a drought on days 10 through 14. A seed makes a strategy reproducible, though changing purchases can change later random draws. The market changes over time, so the learner has no guarantee of finding the best policy.

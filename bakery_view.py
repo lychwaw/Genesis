@@ -29,7 +29,7 @@ class BakeryWindow:
         w.resizable(False, False)
         w.geometry(f'+{parent.winfo_rootx()+80}+{parent.winfo_rooty()+18}')
         body = tk.Frame(w, bg=BG)
-        body.pack(padx=24, pady=17)
+        body.pack(padx=24, pady=10)
         head = tk.Frame(body, bg=BG)
         head.pack(fill='x')
         caption(head, 'YOU vs THEO', 19, LIME, True).pack(side='left')
@@ -38,7 +38,7 @@ class BakeryWindow:
         self.day = caption(head, '', 11, GOLD, True)
         self.day.pack(side='right', padx=10)
         caption(body, 'Same seed, separate villages. Beat Theo on bakery revenue. Watch who misses dinner.',
-                11, MUTED).pack(anchor='w', pady=(4, 12))
+                11, MUTED).pack(anchor='w', pady=(2, 6))
         row = tk.Frame(body, bg=BG)
         row.pack()
         self.cards = []
@@ -55,12 +55,25 @@ class BakeryWindow:
                 item.pack(anchor='w', padx=15, pady=2)
             self.cards.append((total, detail, missed, speech))
         self.plot = tk.Canvas(body, bg=BG, width=772, height=144, highlightthickness=0)
-        self.plot.pack(pady=6)
+        self.plot.pack(pady=1)
         self.reason = caption(body, '', 10, MUTED)
         self.reason.pack(anchor='w')
         self.prompt = caption(body, '', 12, TEXT, True)
-        self.prompt.pack(anchor='w', pady=(12,6))
+        self.prompt.pack(anchor='w', pady=(6,0))
+        self.board = tk.Frame(body, bg=CARD)
+        self.board.pack(fill='x', pady=(4, 0))
+        self.figures = []
+        for col, name in enumerate(('YOUR LOAVES', 'SHOPPERS', 'BID RANGE', 'RIVAL ASK AVG', 'RETURNING')):
+            self.board.columnconfigure(col, weight=1, uniform="market")
+            caption(self.board, name, 9, MUTED, True).grid(row=0, column=col, pady=(6,0))
+            figure = caption(self.board, '', 13, LIME, True)
+            figure.grid(row=1, column=col, pady=(0,5))
+            self.figures.append(figure)
+        self.news = caption(body, '', 10, TEXT, anchor='w', justify='left', wraplength=758)
+        self.news.pack(fill='x', pady=4)
         buttons = tk.Frame(body, bg=BG)
+        buttons.configure(height=56)
+        buttons.pack_propagate(False)
         buttons.pack(fill='x')
         self.buttons = []
         for p in PRICES:
@@ -69,8 +82,9 @@ class BakeryWindow:
             self.buttons.append(btn)
         self.auto = action(buttons, 'Hold price to end', self.finish, GOLD, 20)
         self.auto.pack(side='right')
+        self.skip = action(buttons, 'Next day', self.skip_day, LIME, 14)
         caption(body, 'Day 1 is setup. Drought hits both villages on days 10–14. Dialogue summarises recorded offers.',
-                10, MUTED).pack(anchor='w', pady=(10,0))
+                10, MUTED).pack(anchor='w', pady=(4,0))
         w.protocol('WM_DELETE_WINDOW', self.close)
         w.bind('<Escape>', lambda e:self.close())
         w.grab_set()
@@ -79,6 +93,10 @@ class BakeryWindow:
     def play(self, price):
         self.game.play(price)
         self.render()
+
+    def skip_day(self):
+        # No trade is possible. Keep the last posted price.
+        self.play(self.game.rounds[-1][0].price if self.game.rounds else PRICES[0])
 
     def finish(self):
         price = self.game.rounds[-1][0].price
@@ -99,7 +117,7 @@ class BakeryWindow:
         rounds = self.game.rounds
         day = self.game.player.day
         done = day == 30
-        self.day.config(text=f'SEED {self.seed}   /   DAY {day} OF 30')
+        self.day.config(text=f'SEED {self.seed}   /   DAY {day} CLOSED')
         curves = [[0], [0]]
         for pair in rounds:
             for i in (0, 1):
@@ -107,7 +125,7 @@ class BakeryWindow:
         for i,(total,detail,missed,speech) in enumerate(self.cards):
             r = rounds[-1][i] if rounds else None
             total.config(text=f'R{curves[i][-1]:,}')
-            detail.config(text=f'R{r.price} per loaf    /    Sold {r.sold}    /    +R{r.revenue}' if r else 'Opening tomorrow')
+            detail.config(text=f'R{r.price} per loaf    /    Sold {r.sold}/{r.opening_stock}    /    +R{r.revenue}' if r else 'Opening tomorrow')
             missed.config(text=f'Village meals missed so far   {r.missed if r else 0}')
             speech.config(text=f'{r.exchange[0]}   “{r.exchange[1]}”' if r else
                           ['You set the price before buyers arrive.', 'Theo only learns from his own sales.'][i])
@@ -131,13 +149,37 @@ class BakeryWindow:
             a,b = points[-1]
             c.create_oval(a-3,b-3,a+3,b+3,fill=color,outline='')
         self.reason.config(text='Theo   /   '+(rounds[-1][2] if rounds else 'Explores five prices, then balances revenue against uncertainty.'))
+        self.skip.pack_forget()
+        for btn in self.buttons:
+            btn.pack_forget()
         if done:
             diff = curves[0][-1]-curves[1][-1]
             result = 'Revenue tied' if not diff else ('You won' if diff>0 else 'Theo won') + f' by R{abs(diff):,}'
             self.prompt.config(text=result+'    /    Restart to try a different strategy.')
+            self.board.pack_forget()
+            self.news.config(text="Compare the two villages' missed meals above. Did the richer bakery feed more people?")
+            self.auto.config(state='disabled')
+            return
+
+        market = self.game.market()
+        self.board.pack(fill='x', pady=(4,0), before=self.news)
+        weather = 'DROUGHT' if market.drought else 'NORMAL HARVEST'
+        self.prompt.config(text=f'DAY {market.day}   /   {weather}     ·     Morning market',
+                           fg=GOLD if market.drought else TEXT)
+        bids = market.budgets
+        budget = 'None' if not bids else (f'R{bids[0]}' if bids[0]==bids[-1]
+                                          else f'R{bids[0]} - R{bids[-1]}')
+        rivals = market.rivals
+        avg = f'R{sum(a for _,a in rivals)/len(rivals):.0f}' if rivals else 'None'
+        for field, value in zip(self.figures, (market.stock,len(bids),budget,avg,market.regulars)):
+            field.config(text=value)
+        self.news.config(text=market.headline())
+        if not market.stock or not market.can_pay(min(PRICES)):
+            self.skip.pack(side='left')
         else:
-            warn = '   •   Drought' if 10<=day+1<=14 else ''
-            self.prompt.config(text=f'Day {day+1}{warn}    /    What will you charge for one loaf?')
-        for b in self.buttons:
-            b.config(state='disabled' if done else 'normal')
-        self.auto.config(state='normal' if rounds and not done else 'disabled')
+            for btn, price in zip(self.buttons, PRICES):
+                count = market.can_pay(price)
+                btn.config(text=f'R{price}\n{count} of {len(bids)}', bg=LIME if count else CARD,
+                           fg=BG if count else MUTED)
+                btn.pack(side='left', padx=(0,8))
+        self.auto.config(state='normal' if rounds else 'disabled')
