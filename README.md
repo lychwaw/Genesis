@@ -92,3 +92,19 @@ I wanted to keep hunger in the decision after seeing the trade-off in the first 
 Run `python allocation.py --drought-day 20` for the later shock. Each resident contributes one day to the denominator each time they start a day at 75 or higher. Different queues can change who reaches that threshold.
 
 Comparing the buyer order recorded in daily decisions, the override changed 4 of 3,000 market days for the early drought and none for the late drought. Under fewest options, 281 of 286 early-drought scenario misses at 75+ occurred on days when nobody opened with spare food. For the later scenario, 140 of 413 occurred on empty markets and the other 273 happened after stock ran out. Queue priority alone cannot create stock. These findings cover seeds 0 through 99 under the current rules.
+
+## Could yesterday's shortage predict today's?
+
+Run `python forecast.py --drought-day 10`, change 10 to 20, or omit the flag for no drought. The script uses the fewest-options queue and fixed pricing rules. The forecast never changes production.
+
+A buyer needs one meal. Opening supply excludes each seller's own dinner. The physical shortage is the number of buyers beyond that supply, floored at zero. Missed dinners can exceed this minimum when trades fail. In seed 42 on day 10 of the early drought, seven buyers bid R85 to R90. Theo and Kofi had six spare meals between them but both required at least R100. All seven missed dinner even though only one meal was missing from supply.
+
+SQLite joins daily stock to buyer decisions, keeping days with zero buyers. LAG uses the previous day's shortage as today's prediction. Days 2 through 30 across seeds 0 through 99 gave these mean absolute errors in meals per village per day.
+
+| Drought start | Predict zero | Predict yesterday's shortage |
+| --- | ---: | ---: |
+| None | 0.000 | 0.000 |
+| Day 10 | 0.997 | 0.718 |
+| Day 20 | 1.084 | 0.632 |
+
+A lower error tells us about prediction accuracy only. We still need a separate experiment to measure whether acting on the forecast improves access to food.

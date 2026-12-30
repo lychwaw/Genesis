@@ -146,6 +146,7 @@ class Village:
             self.events.append(f"Drought! Reduced harvest for {self.dry} more day(s) including today.")
         self.prepare_market(self.people, rng, self.dry, self.pay, bakery_price)
         offered = [s for s in self.people if s.meals>1]
+        self.opening_stock = sum(s.meals - 1 for s in offered)
         self.bakery_stock = next((s.meals - 1 for s in offered if s.name == "Theo"), 0)
         # Stable sorting preserves the seeded shuffle for exact ties.
         buyers = [p for p in self.people if not p.meals]
