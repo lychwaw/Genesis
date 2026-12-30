@@ -1,7 +1,5 @@
 # Genesis
 
-**Can a bakery earn more while its neighbours go hungry?**
-
 I beat Theo by R25. My village also missed two more dinners than his. I had been guessing at prices, and the final scoreboard couldn't tell me why I'd won. That playtest gave me a question I could investigate with code. When the village misses dinner, is the problem the price, the queue or the amount of bread?
 
 Genesis is a Python simulation of ten residents trading food over 30 days. You can run a bakery against a learning agent, inspect individual trades, or replay hundreds of villages to compare policies.
@@ -18,9 +16,9 @@ python main.py
 
 On Windows, double-click `Play.cmd` instead if you prefer.
 
-1. Leave seed 42 selected and adaptive prices off. Press **+1 day** twice, then **Inspect trades** and **First**.
+1. Leave seed 42 selected and adaptive prices off. Press +1 day twice, then Inspect trades and First.
 2. Follow Ava's R55 bid. Nia charges R45. Theo wants at least R65. [Trace the decision in Python and SQL](STUDY.md#one-sale).
-3. Open **You vs Theo**. Try R55 on the first trading day. Five shoppers can pay it. How many actually buy from you?
+3. Open You vs Theo. Try R55 on the first trading day. Five shoppers can pay it. How many actually buy from you?
 
 The duel awards the win on bakery revenue. The second score counts missed dinners across the village. Both villages face drought on days 10–14. Restart repeats a seed. Closing the duel discards its temporary databases.
 
@@ -34,7 +32,7 @@ In the command-line experiment, Theo estimated tomorrow's shortfall from earlier
 | Bake the 75th-percentile forecast | 2,648 | 4,132 | 3,900 |
 | Add two more loaves every day if affordable | 2,648 | 4,127 | 3,923 |
 
-With the late drought, matching the forecast reduced missed dinners by **24.1%**. In ordinary weather the daily buffer cost R42,945 across the villages and prevented zero missed dinners. These results depend on the simulation rules, including immediate production at R15 per loaf.
+With the late drought, matching the forecast reduced missed dinners by 24.1%. In ordinary weather the daily buffer cost R42,945 across the villages and prevented zero missed dinners. These results depend on the simulation rules, including immediate production at R15 per loaf.
 
 ## Inside the simulation
 

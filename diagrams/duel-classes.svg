@@ -1,67 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 636" width="1120" height="636" role="img"><title>Class diagram  /  The bakery duel</title><rect width="1120" height="636" fill="#101F24"/>
-<text x="40" y="40.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#BDF177">GENESIS     /     04</text>
-<text x="40" y="90.2" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#F4F7F1">Class diagram  /  The bakery duel</text>
-<rect x="35" y="128" width="290" height="156" fill="#1C323A" stroke="#BDF177" stroke-width="1.5"/>
-<path d="M35 168h290" stroke="#BDF177"/>
-<path d="M35 230h290" stroke="#BDF177"/>
-<text x="48" y="156.0" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#BDF177">PriceLearner</text>
-<text x="48" y="193.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">counts, totals : dict</text>
-<text x="48" y="217.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">keyed by posted price</text>
-<text x="48" y="251.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">choose()</text>
-<text x="48" y="274.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">observe(price, revenue)</text>
-<rect x="415" y="128" width="290" height="156" fill="#1C323A" stroke="#BDF177" stroke-width="1.5"/>
-<path d="M415 168h290" stroke="#BDF177"/>
-<path d="M415 230h290" stroke="#BDF177"/>
-<text x="428" y="156.0" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#BDF177">Duel</text>
-<text x="428" y="193.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">seed : int</text>
-<text x="428" y="217.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">rounds : list</text>
-<text x="428" y="251.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">market()  /  play(price)</text>
-<text x="428" y="274.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">close()</text>
-<rect x="795" y="128" width="290" height="156" fill="#1C323A" stroke="#8ADBE5" stroke-width="1.5"/>
-<path d="M795 168h290" stroke="#8ADBE5"/>
-<path d="M795 230h290" stroke="#8ADBE5"/>
-<text x="808" y="156.0" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8ADBE5">Market</text>
-<text x="808" y="193.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">day, stock, regulars : int</text>
-<text x="808" y="217.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">budgets, rivals : tuple</text>
-<text x="808" y="251.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">can_pay(price)</text>
-<text x="808" y="274.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">headline()</text>
-<rect x="35" y="367" width="290" height="156" fill="#1C323A" stroke="#8ADBE5" stroke-width="1.5"/>
-<path d="M35 407h290" stroke="#8ADBE5"/>
-<path d="M35 469h290" stroke="#8ADBE5"/>
-<text x="48" y="395.0" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8ADBE5">Receipt</text>
-<text x="48" y="432.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">price, sold, revenue : int</text>
-<text x="48" y="456.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">missed, opening_stock : int</text>
-<rect x="415" y="367" width="290" height="156" fill="#1C323A" stroke="#FFD17A" stroke-width="1.5"/>
-<path d="M415 407h290" stroke="#FFD17A"/>
-<path d="M415 469h290" stroke="#FFD17A"/>
-<text x="428" y="395.0" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#FFD17A">Village</text>
-<text x="428" y="432.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">day, seed : int</text>
-<text x="428" y="456.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">people, decisions : list</text>
-<text x="428" y="490.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">step(...)  /  pay(...)</text>
-<text x="428" y="513.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">prepare_market(...)  /  save()</text>
-<rect x="795" y="367" width="290" height="156" fill="#1C323A" stroke="#FFD17A" stroke-width="1.5"/>
-<path d="M795 407h290" stroke="#FFD17A"/>
-<path d="M795 469h290" stroke="#FFD17A"/>
-<text x="808" y="395.0" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#FFD17A">Resident</text>
-<text x="808" y="432.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">cash, meals, hunger : int</text>
-<text x="808" y="456.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">trust : dict, memory : list</text>
-<text x="808" y="490.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">choose(rng)</text>
-<text x="808" y="513.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#F4F7F1">remember(day, message)</text>
-<path d="M415 206L325 206" stroke="#C2D3D3" stroke-width="1.7" />
-<path d="M335 201L325 206L335 211" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<path d="M705 206L795 206" stroke="#C2D3D3" stroke-width="1.7" stroke-dasharray="6 5"/>
-<path d="M785 211L795 206L785 201" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<path d="M560 284L560 367" stroke="#C2D3D3" stroke-width="1.7" />
-<path d="M565 357L560 367L555 357" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<path d="M705 445L795 445" stroke="#C2D3D3" stroke-width="1.7" />
-<path d="M785 450L795 445L785 440" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<path d="M415 284L325 367" stroke="#C2D3D3" stroke-width="1.7" />
-<path d="M340 352L325 367L330 362" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<text x="340" y="192.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#C2D3D3">1</text>
-<text x="720" y="192.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#C2D3D3">returns</text>
-<text x="575" y="331.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#C2D3D3">2    player, cpu</text>
-<text x="761" y="431.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#C2D3D3">10</text>
-<text x="286" y="325.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#C2D3D3">0..*</text>
-<text x="40" y="560.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFD17A">SELECTED MEMBERS   /   DEFAULT ROSTER</text>
-<text x="40" y="598.65" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#F4F7F1">Solid arrows show references. The dashed arrow marks a return type. Each round retains two receipts.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" width="1120" height="450" role="img">
+  <title>Class diagram  /  The bakery duel</title>
+  <rect width="1120" height="450" fill="#FFFFFF" />
+  <g transform="translate(0 -96)">
+    <rect x="35" y="128" width="290" height="156" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <path d="M35 168h290" stroke="#272727" />
+    <path d="M35 230h290" stroke="#272727" />
+    <text x="48" y="156.0" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#272727">PriceLearner</text>
+    <text x="48" y="193.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">counts, totals : dict</text>
+    <text x="48" y="217.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">keyed by posted price</text>
+    <text x="48" y="251.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">choose()</text>
+    <text x="48" y="274.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">observe(price, revenue)</text>
+    <rect x="415" y="128" width="290" height="156" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <path d="M415 168h290" stroke="#272727" />
+    <path d="M415 230h290" stroke="#272727" />
+    <text x="428" y="156.0" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#272727">Duel</text>
+    <text x="428" y="193.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">seed : int</text>
+    <text x="428" y="217.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">rounds : list</text>
+    <text x="428" y="251.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">market()  /  play(price)</text>
+    <text x="428" y="274.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">close()</text>
+    <rect x="795" y="128" width="290" height="156" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <path d="M795 168h290" stroke="#272727" />
+    <path d="M795 230h290" stroke="#272727" />
+    <text x="808" y="156.0" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#272727">Market</text>
+    <text x="808" y="193.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">day, stock, regulars : int</text>
+    <text x="808" y="217.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">budgets, rivals : tuple</text>
+    <text x="808" y="251.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">can_pay(price)</text>
+    <text x="808" y="274.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">headline()</text>
+    <rect x="35" y="367" width="290" height="156" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <path d="M35 407h290" stroke="#272727" />
+    <path d="M35 469h290" stroke="#272727" />
+    <text x="48" y="395.0" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#272727">Receipt</text>
+    <text x="48" y="432.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">price, sold, revenue : int</text>
+    <text x="48" y="456.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">missed, opening_stock : int</text>
+    <rect x="415" y="367" width="290" height="156" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <path d="M415 407h290" stroke="#272727" />
+    <path d="M415 469h290" stroke="#272727" />
+    <text x="428" y="395.0" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#272727">Village</text>
+    <text x="428" y="432.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">day, seed : int</text>
+    <text x="428" y="456.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">people, decisions : list</text>
+    <text x="428" y="490.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">step(...)  /  pay(...)</text>
+    <text x="428" y="513.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">prepare_market(...)  /  save()</text>
+    <rect x="795" y="367" width="290" height="156" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <path d="M795 407h290" stroke="#272727" />
+    <path d="M795 469h290" stroke="#272727" />
+    <text x="808" y="395.0" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#272727">Resident</text>
+    <text x="808" y="432.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">cash, meals, hunger : int</text>
+    <text x="808" y="456.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">trust : dict, memory : list</text>
+    <text x="808" y="490.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">choose(rng)</text>
+    <text x="808" y="513.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#272727">remember(day, message)</text>
+    <path d="M415 206L325 206" stroke="#272727" stroke-width="1.7" />
+    <path d="M335 201L325 206L335 211" stroke="#272727" fill="none" stroke-width="2" />
+    <path d="M705 206L795 206" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <path d="M785 211L795 206L785 201" stroke="#272727" fill="none" stroke-width="2" />
+    <path d="M560 284L560 367" stroke="#272727" stroke-width="1.7" />
+    <path d="M565 357L560 367L555 357" stroke="#272727" fill="none" stroke-width="2" />
+    <path d="M705 445L795 445" stroke="#272727" stroke-width="1.7" />
+    <path d="M785 450L795 445L785 440" stroke="#272727" fill="none" stroke-width="2" />
+    <path d="M415 284L325 367" stroke="#272727" stroke-width="1.7" />
+    <path d="M337 363L325 367L330 355" stroke="#272727" fill="none" stroke-width="2" />
+    <text x="340" y="192.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#272727">1</text>
+    <text x="720" y="192.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#272727">returns</text>
+    <text x="575" y="331.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#272727">2    player, cpu</text>
+    <text x="761" y="431.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#272727">10</text>
+    <text x="286" y="325.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#272727">0..*</text>
+  </g>
 </svg>

@@ -2,9 +2,9 @@
 
 [Project home](README.md) · [Experiment notebook](EXPERIMENTS.md) · [Development log](ENGINEERING_LOG.md)
 
-**Abstract.** I used a 30-day simulated food market to investigate three reasons a buyer might go hungry. Someone else might take the last affordable loaf, the buyer might reject every price, or the village might run out of food. Giving priority to shoppers with fewer choices reduced total misses but increased misses at high hunger in two drought scenarios. A separate intervention let a baker buy extra production using a forecast learned from previous villages. Relative to the same queue without extra baking, missed dinners fell by 18.3% and 24.1% in the two drought scenarios. With ordinary harvests, even paying for extra production every day produced no aggregate improvement.
+I used a 30-day simulated food market to investigate three reasons a buyer might go hungry. Someone else might take the last affordable loaf, the buyer might reject every price, or the village might run out of food. Giving priority to shoppers with fewer choices reduced total misses but increased misses at high hunger in two drought scenarios. A separate intervention let a baker buy extra production using a forecast learned from previous villages. Relative to the same queue without extra baking, missed dinners fell by 18.3% and 24.1% in the two drought scenarios. With ordinary harvests, even paying for extra production every day produced no aggregate improvement.
 
-**Reading route** · [One sale](#one-sale) · [Queue design](#queue-design) · [Pricing](#pricing) · [Data](#data) · [Forecasting](#forecasting) · [Error costs](#error-costs) · [Production](#production) · [Evidence and limits](#evidence-and-limits)
+· [One sale](#one-sale) · [Queue design](#queue-design) · [Pricing](#pricing) · [Data](#data) · [Forecasting](#forecasting) · [Error costs](#error-costs) · [Production](#production) · [Evidence and limits](#evidence-and-limits)
 
 ## One sale
 
@@ -24,7 +24,7 @@ Run the default village on seed 42 for two days. Ava is the first buyer on day 2
 return min(buyer.cash, 55 + buyer.hunger + (30 if dry else 0))
 ```
 
-This is `Village.bid`. On an ordinary day Ava's limit is R55, even with far more cash in her wallet. A seller's **ask** is the preferred price. The **floor** is the lowest acceptable offer. A bid below the floor gets rejected. Otherwise the price is the smaller of ask and bid.
+This is `Village.bid`. On an ordinary day Ava's limit is R55, even with far more cash in her wallet. A seller's ask is the preferred price. The floor is the lowest acceptable offer. A bid below the floor gets rejected. Otherwise the price is the smaller of ask and bid.
 
 | Seller | Ask | Floor | Ava can pay | Result |
 | --- | ---: | ---: | ---: | --- |
@@ -42,7 +42,7 @@ Previous purchases reduce the ranking score by three points each, capped at twel
 
 Everyone starts with R1,000, one meal and 85 energy. Work pays R80–130. Producers harvest 2–4 meals, falling to 0–1 during drought. Residents pay up to R35 rent without borrowing. Eating lowers hunger by 20, missing dinner raises it by 25. Hunger stays between 0 and 100. Each resident keeps up to four meals after dinner.
 
-One useful accounting check is **closing cash = opening cash + receipts − payments**. A food sale cancels out across the village. Wages and lottery money enter from Town. Rent and extra baking costs leave the village. Total wallet balances can change even when every sale balances.
+One useful accounting check is closing cash = opening cash + receipts − payments. A food sale cancels out across the village. Wages and lottery money enter from Town. Rent and extra baking costs leave the village. Total wallet balances can change even when every sale balances.
 
 ## Queue design
 
@@ -58,9 +58,9 @@ return (1, count_options(p, offered, self.dry), -p.hunger)
 
 Python compares tuple entries from left to right. A leading zero moves urgent buyers ahead. In the ordinary group, one choice beats two. Negative hunger means the hungrier person comes first on a tie. A seeded shuffle before the stable sort settles exact ties. The default `hunger` queue skips the option count altogether.
 
-**Where the shortcut fails.** A seller with ten spare loaves counts the same as one with a single loaf. Counts can go stale after the first purchase. A buyer with zero options can go first and still leave empty-handed. This greedy rule offers no guarantee of a globally best allocation.
+A seller with ten spare loaves counts the same as one with a single loaf. Counts can go stale after the first purchase. A buyer with zero options can go first and still leave empty-handed. This greedy rule offers no guarantee of a globally best allocation.
 
-**Cost.** With B buyers and S sellers, counting options takes O(S) per buyer and O(BS) for the queue. Sorting adds O(B log B). Trading itself scans all N residents for each buyer and evaluates remaining sellers. Worst-case daily work remains O(N²). Keeping every offer can also take O(N²) space per day. The 20-entry personal memory cap does not limit the decision log. To benchmark the queue itself, time it separately from database writes and vary the population.
+With B buyers and S sellers, counting options takes O(S) per buyer and O(BS) for the queue. Sorting adds O(B log B). Trading itself scans all N residents for each buyer and evaluates remaining sellers. Worst-case daily work remains O(N²). Keeping every offer can also take O(N²) space per day. The 20-entry personal memory cap does not limit the decision log. To benchmark the queue itself, time it separately from database writes and vary the population.
 
 ### Why I kept the original queue
 
@@ -141,7 +141,7 @@ Across other markets the last quantity can reflect prices, order or both. Using 
 
 [Edit the forecasting flow in draw.io](diagrams/forecast-order.drawio)
 
-A streak counts consecutive days of positive physical shortage through yesterday. For a sequence of shortages `0, 4, 7, 0, 3`, the streaks available when forecasting those days are `0, 0, 1, 2, 0`. In `examples` the generator yields a training pair **before** updating the streak. Updating first would leak today's outcome into its own prediction.
+A streak counts consecutive days of positive physical shortage through yesterday. For a sequence of shortages `0, 4, 7, 0, 3`, the streaks available when forecasting those days are `0, 0, 1, 2, 0`. In `examples` the generator yields a training pair before updating the streak. Updating first would leak today's outcome into its own prediction.
 
 The default dataset contains 100 separate simulated months with seeds 1000–1099 and a drought beginning on day 10. SQLite keys rows by seed and day. Training skips complete months and filters cached data to the requested range. Compare `--months 10` with `--months 100`. The smaller run reads only the first ten months even after caching 100.
 
@@ -183,8 +183,8 @@ Day 10 drought, 100 test seeds, 29 scored days per seed. The totals below count 
 | Model | Days too low | Total short | Total excess | MAE | Penalty per day |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Mean | 369 | 874.7 | 835.9 | 0.590 | 1.193 |
-| Median | 285 | 864 | 519 | **0.477** | 1.073 |
-| P75 | 187 | 423 | 1,297 | 0.593 | **0.885** |
+| Median | 285 | 864 | 519 | 0.477 | 1.073 |
+| P75 | 187 | 423 | 1,297 | 0.593 | 0.885 |
 | P90 | 158 | 377 | 1,483 | 0.641 | 0.901 |
 
 For P75, $(3 \times 423 + 1297)/2900 = 0.885$ after rounding. P90 cuts the short side by another 46, saving 138 points. It adds 186 excess points, leaving a net cost of 48. The median wins on MAE and P75 wins on the chosen penalty. Which score we optimise changes the recommendation.
@@ -210,11 +210,11 @@ If reducing expenditure matters, P75 minus three is worth comparing. It saved R1
 
 ## Evidence and limits
 
-- **Comparison design.** Evaluation uses seeds 0–99. A fixed seed and identical inputs reproduce a trajectory. A policy change can consume random draws in a different order. A stronger design would give harvesting, wages and tie-breaking separate random streams.
-- **Denominators.** Production totals cover 3,000 village-days per scenario per policy. Forecast scoring omits setup day. The 24.1% figure is $(5136-3900)/5136$ for day 20, relative to the same fewest-options queue without extra baking. It measures missed dinners across simulations, not unique people.
-- **Scope.** These are descriptive results for a fictional ten-person economy. Repeated use of the evaluation seeds during development limits independent validation. Try fresh seeds and variable drought durations before generalising.
-- **Assumptions.** Theo observes village-wide demand, can fund immediate production even on rest days, and faces no oven or ingredient limit beyond cash. Food above the four-meal overnight cap expires. Forecast error, discarded food and missed meals are separate quantities.
-- **Reproducibility.** The cache assumes unchanged rules. Version the training table when changing the model. Desktop history and the training cache are local and excluded from Git. Recreate the training data by running the experiment.
+- Evaluation uses seeds 0–99. A fixed seed and identical inputs reproduce a trajectory. A policy change can consume random draws in a different order. A stronger design would give harvesting, wages and tie-breaking separate random streams.
+- Production totals cover 3,000 village-days per scenario per policy. Forecast scoring omits setup day. The 24.1% figure is $(5136-3900)/5136$ for day 20, relative to the same fewest-options queue without extra baking. It measures missed dinners across simulations, not unique people.
+- These are descriptive results for a fictional ten-person economy. Repeated use of the evaluation seeds during development limits independent validation. Try fresh seeds and variable drought durations before generalising.
+- Theo observes village-wide demand, can fund immediate production even on rest days, and faces no oven or ingredient limit beyond cash. Food above the four-meal overnight cap expires. Forecast error, discarded food and missed meals are separate quantities.
+- The cache assumes unchanged rules. Version the training table when changing the model. Desktop history and the training cache are local and excluded from Git. Recreate the training data by running the experiment.
 
 ### Code worth returning to
 

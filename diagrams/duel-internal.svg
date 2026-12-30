@@ -1,40 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 636" width="1120" height="636" role="img"><title>Internal sequence  /  Settling a valid price</title><rect width="1120" height="636" fill="#101F24"/>
-<text x="40" y="40.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#BDF177">GENESIS     /     05</text>
-<text x="40" y="90.2" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#F4F7F1">Internal sequence  /  Settling a valid price</text>
-<rect x="30" y="114" width="200" height="44" fill="#1C323A" stroke="#BDF177" stroke-width="1.5"/>
-<text x="45" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#BDF177">Duel</text>
-<path d="M130 158L130 512" stroke="#74979D" stroke-width="1.7" stroke-dasharray="6 5"/>
-<rect x="305" y="114" width="200" height="44" fill="#1C323A" stroke="#8ADBE5" stroke-width="1.5"/>
-<text x="320" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8ADBE5">PriceLearner</text>
-<path d="M405 158L405 512" stroke="#74979D" stroke-width="1.7" stroke-dasharray="6 5"/>
-<rect x="590" y="114" width="200" height="44" fill="#1C323A" stroke="#FFD17A" stroke-width="1.5"/>
-<text x="605" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#FFD17A">Player village</text>
-<path d="M690 158L690 512" stroke="#74979D" stroke-width="1.7" stroke-dasharray="6 5"/>
-<rect x="880" y="114" width="200" height="44" fill="#1C323A" stroke="#FFD17A" stroke-width="1.5"/>
-<text x="895" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#FFD17A">CPU village</text>
-<path d="M980 158L980 512" stroke="#74979D" stroke-width="1.7" stroke-dasharray="6 5"/>
-<path d="M130 204L405 204" stroke="#BDF177" stroke-width="1.7" />
-<path d="M395 209L405 204L395 199" stroke="#BDF177" fill="#BDF177" stroke-width="2"/>
-<text x="144" y="191.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#BDF177">choose()</text>
-<path d="M405 249L130 249" stroke="#C2D3D3" stroke-width="1.7" stroke-dasharray="6 5"/>
-<path d="M140 244L130 249L140 254" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<text x="144" y="236.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Price and reason</text>
-<path d="M130 294L690 294" stroke="#BDF177" stroke-width="1.7" />
-<path d="M680 299L690 294L680 289" stroke="#BDF177" fill="#BDF177" stroke-width="2"/>
-<text x="144" y="281.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#BDF177">sell(player, price, shock) calls step()</text>
-<path d="M690 339L130 339" stroke="#C2D3D3" stroke-width="1.7" stroke-dasharray="6 5"/>
-<path d="M140 334L130 339L140 344" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<text x="144" y="326.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Sales and decisions become the player receipt</text>
-<path d="M130 384L980 384" stroke="#BDF177" stroke-width="1.7" />
-<path d="M970 389L980 384L970 379" stroke="#BDF177" fill="#BDF177" stroke-width="2"/>
-<text x="144" y="371.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#BDF177">sell(cpu, ai_price, shock) calls step()</text>
-<path d="M980 429L130 429" stroke="#C2D3D3" stroke-width="1.7" stroke-dasharray="6 5"/>
-<path d="M140 424L130 429L140 434" stroke="#C2D3D3" fill="none" stroke-width="2"/>
-<text x="144" y="416.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Sales and decisions become the CPU receipt</text>
-<path d="M130 481L405 481" stroke="#BDF177" stroke-width="1.7" />
-<path d="M395 486L405 481L395 476" stroke="#BDF177" fill="#BDF177" stroke-width="2"/>
-<text x="144" y="468.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#BDF177">observe(price, revenue)</text>
-<text x="435" y="483.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFD17A">Only if the CPU had a chance to sell</text>
-<text x="40" y="560.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFD17A">AFTER BOTH MARKETS CLOSE</text>
-<text x="40" y="598.65" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#F4F7F1">Duel stores both receipts and the reason. The view then asks for the next preview, if one exists.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" width="1120" height="450" role="img">
+  <title>Internal sequence  /  Settling a valid price</title>
+  <rect width="1120" height="450" fill="#FFFFFF" />
+  <g transform="translate(0 -96)">
+    <rect x="30" y="114" width="200" height="44" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <text x="45" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#272727">Duel</text>
+    <path d="M130 158L130 512" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <rect x="305" y="114" width="200" height="44" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <text x="320" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#272727">PriceLearner</text>
+    <path d="M405 158L405 512" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <rect x="590" y="114" width="200" height="44" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <text x="605" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#272727">Player village</text>
+    <path d="M690 158L690 512" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <rect x="880" y="114" width="200" height="44" fill="#FFFFFF" stroke="#272727" stroke-width="1" />
+    <text x="895" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#272727">CPU village</text>
+    <path d="M980 158L980 512" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <path d="M130 204L405 204" stroke="#272727" stroke-width="1.7" />
+    <path d="M395 209L405 204L395 199" stroke="#272727" fill="#272727" stroke-width="2" />
+    <text x="144" y="191.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">choose()</text>
+    <path d="M405 249L130 249" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <path d="M140 244L130 249L140 254" stroke="#272727" fill="none" stroke-width="2" />
+    <text x="144" y="236.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Price and reason</text>
+    <path d="M130 294L690 294" stroke="#272727" stroke-width="1.7" />
+    <path d="M680 299L690 294L680 289" stroke="#272727" fill="#272727" stroke-width="2" />
+    <text x="144" y="281.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">sell(player, price, shock) calls step()</text>
+    <path d="M690 339L130 339" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <path d="M140 334L130 339L140 344" stroke="#272727" fill="none" stroke-width="2" />
+    <text x="144" y="326.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Sales and decisions become the player receipt</text>
+    <path d="M130 384L980 384" stroke="#272727" stroke-width="1.7" />
+    <path d="M970 389L980 384L970 379" stroke="#272727" fill="#272727" stroke-width="2" />
+    <text x="144" y="371.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">sell(cpu, ai_price, shock) calls step()</text>
+    <path d="M980 429L130 429" stroke="#272727" stroke-width="1.7" stroke-dasharray="6 5" />
+    <path d="M140 424L130 429L140 434" stroke="#272727" fill="none" stroke-width="2" />
+    <text x="144" y="416.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Sales and decisions become the CPU receipt</text>
+    <path d="M130 481L405 481" stroke="#272727" stroke-width="1.7" />
+    <path d="M395 486L405 481L395 476" stroke="#272727" fill="#272727" stroke-width="2" />
+    <text x="144" y="468.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">observe(price, revenue)</text>
+    <text x="435" y="483.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Only if the CPU had a chance to sell</text>
+  </g>
 </svg>

@@ -4,7 +4,7 @@
 
 ## You vs Theo
 
-Open **You vs Theo** in the top bar. Pick a price for your first loaf. On seed 42, try R80 and read Ava's reply. Choose a new price each day or hold it until the end. Restart repeats the seed. To try a different seed, exit and use **New seed** in the main window.
+Open You vs Theo in the top bar. Pick a price for your first loaf. On seed 42, try R80 and read Ava's reply. Choose a new price each day or hold it until the end. Restart repeats the seed. To try a different seed, exit and use New seed in the main window.
 
 Read the morning market before choosing. The five numbers show your surplus after reserving dinner, shoppers who need food, their spending limits, the average asking price across rival sellers and how many shoppers previously bought from you. Each price shows how many shoppers can pay it. They can still buy elsewhere. Dim prices are allowed, even when nobody can afford them. When a sale is impossible at every price, use Next day.
 

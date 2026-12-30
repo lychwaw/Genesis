@@ -1,41 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 636" width="1120" height="636" role="img"><title>How a village day works</title><rect width="1120" height="636" fill="#101F24"/>
-<text x="40" y="40.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#BDF177">GENESIS     /     01</text>
-<text x="40" y="90.2" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#F4F7F1">How a village day works</text>
-<rect x="40" y="130" width="310" height="134" rx="10" fill="#1C323A" stroke="#BDF177" stroke-width="1.3"/>
-<text x="58" y="157.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDF177">01   /   INPUT</text>
-<text x="58" y="191.7" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F7F1">Advance one day</text>
-<text x="58" y="222.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Desktop, duel or script</text>
-<text x="58" y="246.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">calls Village.step().</text>
-<rect x="405" y="130" width="310" height="134" rx="10" fill="#1C323A" stroke="#BDF177" stroke-width="1.3"/>
-<text x="423" y="157.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#BDF177">02   /   MORNING</text>
-<text x="423" y="191.7" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F7F1">Prepare the market</text>
-<text x="423" y="222.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Work, rest or grow food.</text>
-<text x="423" y="246.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Pay up to R35 rent.</text>
-<rect x="770" y="130" width="310" height="134" rx="10" fill="#1C323A" stroke="#FFD17A" stroke-width="1.3"/>
-<text x="788" y="157.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#FFD17A">03   /   OPTIONAL</text>
-<text x="788" y="191.7" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F7F1">Bake extra bread</text>
-<text x="788" y="222.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">The production experiment</text>
-<text x="788" y="246.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">charges R15 per extra loaf.</text>
-<rect x="770" y="340" width="310" height="134" rx="10" fill="#1C323A" stroke="#8ADBE5" stroke-width="1.3"/>
-<text x="788" y="367.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#8ADBE5">04   /   MARKET</text>
-<text x="788" y="401.7" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F7F1">Order the buyers</text>
-<text x="788" y="432.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Choose hunger, fewest</text>
-<text x="788" y="456.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">options or an override.</text>
-<rect x="405" y="340" width="310" height="134" rx="10" fill="#1C323A" stroke="#8ADBE5" stroke-width="1.3"/>
-<text x="423" y="367.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#8ADBE5">05   /   EACH BUYER</text>
-<text x="423" y="401.7" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F7F1">Compare offers</text>
-<text x="423" y="432.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Record every decision.</text>
-<text x="423" y="456.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Log payment on a sale.</text>
-<rect x="40" y="340" width="310" height="134" rx="10" fill="#1C323A" stroke="#8ADBE5" stroke-width="1.3"/>
-<text x="58" y="367.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#8ADBE5">06   /   EVENING</text>
-<text x="58" y="401.7" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F7F1">Serve dinner</text>
-<text x="58" y="432.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Update hunger and store</text>
-<text x="58" y="456.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">a snapshot in SQLite.</text>
-<path d="M351 197L402 197" stroke="#C2D3D3" stroke-width="2"/><path d="M402 197l-10 5l0 -10Z" fill="#C2D3D3"/>
-<path d="M716 197L767 197" stroke="#C2D3D3" stroke-width="2"/><path d="M767 197l-10 5l0 -10Z" fill="#C2D3D3"/>
-<path d="M925 265L925 337" stroke="#C2D3D3" stroke-width="2"/><path d="M925 337l5 -10l-10 0Z" fill="#C2D3D3"/>
-<path d="M769 407L718 407" stroke="#C2D3D3" stroke-width="2"/><path d="M718 407l10 -5l0 10Z" fill="#C2D3D3"/>
-<path d="M404 407L353 407" stroke="#C2D3D3" stroke-width="2"/><path d="M353 407l10 -5l0 10Z" fill="#C2D3D3"/>
-<text x="40" y="560.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFD17A">FOLLOW THE MONEY</text>
-<text x="40" y="598.65" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#F4F7F1">Ava pays Nia R45. Their combined cash stays the same. Rent moves money out of the village.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 404" width="1120" height="404" role="img">
+  <title>How a village day works</title>
+  <rect width="1120" height="404" fill="#FFFFFF" />
+  <g transform="translate(0 -100)">
+    <rect x="40" y="130" width="310" height="134" fill="#FFFFFF" stroke="#272727" stroke-width="1.3" />
+    <text x="58" y="176.7" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#272727">Advance one day</text>
+    <text x="58" y="207.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Desktop, duel or script</text>
+    <text x="58" y="231.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">calls Village.step().</text>
+    <rect x="405" y="130" width="310" height="134" fill="#FFFFFF" stroke="#272727" stroke-width="1.3" />
+    <text x="423" y="176.7" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#272727">Prepare the market</text>
+    <text x="423" y="207.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Work, rest or grow food.</text>
+    <text x="423" y="231.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Pay up to R35 rent.</text>
+    <rect x="770" y="130" width="310" height="134" fill="#FFFFFF" stroke="#272727" stroke-width="1.3" />
+    <text x="788" y="176.7" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#272727">Bake extra bread</text>
+    <text x="788" y="207.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">The production experiment</text>
+    <text x="788" y="231.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">charges R15 per extra loaf.</text>
+    <rect x="770" y="340" width="310" height="134" fill="#FFFFFF" stroke="#272727" stroke-width="1.3" />
+    <text x="788" y="386.7" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#272727">Order the buyers</text>
+    <text x="788" y="417.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Choose hunger, fewest</text>
+    <text x="788" y="441.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">options or an override.</text>
+    <rect x="405" y="340" width="310" height="134" fill="#FFFFFF" stroke="#272727" stroke-width="1.3" />
+    <text x="423" y="386.7" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#272727">Compare offers</text>
+    <text x="423" y="417.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Record every decision.</text>
+    <text x="423" y="441.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Log payment on a sale.</text>
+    <rect x="40" y="340" width="310" height="134" fill="#FFFFFF" stroke="#272727" stroke-width="1.3" />
+    <text x="58" y="386.7" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#272727">Serve dinner</text>
+    <text x="58" y="417.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">Update hunger and store</text>
+    <text x="58" y="441.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#272727">a snapshot in SQLite.</text>
+    <path d="M351 197L402 197" stroke="#272727" stroke-width="2" />
+    <path d="M402 197l-10 5l0 -10Z" fill="#272727" />
+    <path d="M716 197L767 197" stroke="#272727" stroke-width="2" />
+    <path d="M767 197l-10 5l0 -10Z" fill="#272727" />
+    <path d="M925 265L925 337" stroke="#272727" stroke-width="2" />
+    <path d="M925 337l5 -10l-10 0Z" fill="#272727" />
+    <path d="M769 407L718 407" stroke="#272727" stroke-width="2" />
+    <path d="M718 407l10 -5l0 10Z" fill="#272727" />
+    <path d="M404 407L353 407" stroke="#272727" stroke-width="2" />
+    <path d="M353 407l10 -5l0 10Z" fill="#272727" />
+  </g>
 </svg>
