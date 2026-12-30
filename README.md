@@ -136,3 +136,22 @@ I wanted underestimates to carry more weight. I drafted the calculation with a 3
 | Day 20 | 1.167 | 1.233 | 0.642 | 0.649 |
 
 P75 had the lowest weighted loss in both scenarios. P90 underestimated less often. These are forecast errors. Production and access to meals were unchanged.
+
+## Should Theo pay for extra bread?
+
+Run `python production.py --drought-day 10`, repeat with 20, or omit the flag for ordinary weather. This experiment uses the fewest-options queue and the P75 model trained on 100 months. The playable duel is unchanged.
+
+Theo sets a target from prior days before seeing the harvest. He pays R15 per extra loaf after rent, keeping R105 aside for future expenses. Later rent or purchases can draw down that reserve. The order cannot go below zero. Existing stock already contributes to the village shortage calculation. Each day the model records the gap before the extra batch, including any leftovers from earlier days. The experiment assumes immediate production even during drought, with no capacity limit beyond cash. The usual storage limit of four meals still applies overnight.
+
+Missed dinners across seeds 0 to 99:
+
+| Extra production target | Ordinary weather | Day 10 drought | Day 20 drought |
+| --- | ---: | ---: | ---: |
+| No investment | 2648 | 5055 | 5136 |
+| P75 minus 3 | 2648 | 4146 | 3901 |
+| P75 | 2648 | 4132 | 3900 |
+| P75 plus 2 daily | 2648 | 4127 | 3923 |
+| P75 plus 3 daily | 2648 | 4127 | 3921 |
+| P75 plus 2 only for a positive forecast | 2648 | 4130 | 3900 |
+
+The daily two-loaf buffer came from my idea to bake eight when Theo expected a gap of six. Codex implemented the experiment and added a conditional version. In ordinary weather the daily buffer cost R42,945 across the 100 villages without reducing missed dinners. P75 alone cut misses in both drought scenarios. Subtracting three saved R18,090 and R18,255 respectively at the cost of 14 and 1 more missed dinners. These are simulated outcomes under assumed costs.

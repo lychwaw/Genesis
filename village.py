@@ -4,6 +4,20 @@ from random import Random
 import json, sqlite3
 
 URGENT_HUNGER = 75
+LOAF_COST = 15
+CASH_RESERVE = 105
+
+
+def production_decision(cash, forecast, cost_per_loaf, reserve, buffer):
+    """Use post-rent cash and an integer forecast of additional meals."""
+    if any(type(n) is not int for n in (cash, forecast, cost_per_loaf, reserve, buffer)):
+        raise ValueError("Use whole meals and whole rand.")
+    if cost_per_loaf <= 0 or min(cash, forecast, reserve) < 0:
+        raise ValueError("Use positive cost and nonnegative cash, forecast and reserve.")
+    affordable = max(0, cash - reserve) // cost_per_loaf
+    return min(affordable, max(0, forecast + buffer))
+
+
 QUEUES = ("hunger", "fewest", "override")
 
 ROSTER = [
@@ -125,12 +139,14 @@ class Village:
     def bid(buyer, dry):
         return min(buyer.cash, 55 + buyer.hunger + (30 if dry else 0))
 
-    def step(self, shock="", target=0, *, bakery_price=None):
+    def step(self, shock="", target=0, *, bakery_price=None, forecast=None, buffer=0):
         """A posted price, when supplied, replaces both ask and floor for Theo."""
         if bakery_price is not None and (type(bakery_price) is not int or bakery_price < 1):
             raise ValueError("The bakery must post a positive whole-rand price.")
         if self.day >= 30:
             return False
+        if forecast is not None:
+            production_decision(0, forecast, LOAF_COST, CASH_RESERVE, buffer)
         self.day += 1
         day = self.day
         self.events = []
@@ -145,6 +161,17 @@ class Village:
         if self.dry:
             self.events.append(f"Drought! Reduced harvest for {self.dry} more day(s) including today.")
         self.prepare_market(self.people, rng, self.dry, self.pay, bakery_price)
+        # Each resident needs one meal. Record the gap before today's intervention
+        # so a successful batch does not hide that day's need from tomorrow's model.
+        self.base_gap = max(0, len(self.people) - sum(p.meals for p in self.people))
+        self.extra_loaves = 0
+        if forecast is not None:
+            baker = next(p for p in self.people if p.name == "Theo")
+            self.extra_loaves = production_decision(
+                baker.cash, forecast, LOAF_COST, CASH_RESERVE, buffer)
+            if self.extra_loaves:
+                self.pay(baker, None, self.extra_loaves * LOAF_COST, "Extra production")
+                baker.meals += self.extra_loaves
         offered = [s for s in self.people if s.meals>1]
         self.opening_stock = sum(s.meals - 1 for s in offered)
         self.bakery_stock = next((s.meals - 1 for s in offered if s.name == "Theo"), 0)
