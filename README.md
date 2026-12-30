@@ -123,3 +123,16 @@ Mean absolute error in meals on days 2 to 30 of seeds 0 through 99, with 100 tra
 | Day 20 | 0.632 | 1.050 | 0.522 |
 
 Both scenarios use five-day droughts. The seeds were held out from training but have been used in earlier project experiments. The result measures forecast accuracy only. The playable bakery still uses its original pricing algorithm.
+
+### What if underestimating costs three times as much?
+
+Run `python theo_memory.py --loss` and `python theo_memory.py --loss --drought-day 20`. Each forecast uses the same 100 training months and the same 2,900 evaluation days per scenario. P75 and P90 use nearest ranks within each shortage streak. All models fall back to yesterday's shortage for unseen streaks.
+
+I wanted underestimates to carry more weight. I drafted the calculation with a 3-to-1 ratio suggested by Codex, which integrated it and ran the comparison. The ratio is a modelling assumption. Low days count forecasts below the observed shortage. Short and excess sum the errors in each direction, in meals. MAE adds those totals and divides by days. Weighted loss triples the short side before adding excess and dividing by days.
+
+| Drought start | Mean loss/day | Median loss/day | P75 loss/day | P90 loss/day |
+| --- | ---: | ---: | ---: | ---: |
+| Day 10 | 1.193 | 1.073 | 0.885 | 0.901 |
+| Day 20 | 1.167 | 1.233 | 0.642 | 0.649 |
+
+P75 had the lowest weighted loss in both scenarios. P90 underestimated less often. These are forecast errors. Production and access to meals were unchanged.
