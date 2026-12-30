@@ -108,3 +108,18 @@ SQLite joins daily stock to buyer decisions, keeping days with zero buyers. LAG 
 | Day 20 | 1.084 | 0.632 |
 
 A lower error tells us about prediction accuracy only. We still need a separate experiment to measure whether acting on the forecast improves access to food.
+
+## Can Theo learn from previous shortages?
+
+Run `python theo_memory.py` and then `python theo_memory.py --drought-day 20`. The first command caches 100 independent 30-day villages in GenesisLab/theo.sqlite. The second reuses those observations and moves the test drought. Use `--months 10` for a smaller training set. The cache assumes unchanged simulation rules. Use a new table version if the training setup changes.
+
+Training uses seeds starting at 1000 and a day 10 drought. Each row records the seed, day, number of consecutive shortage days through yesterday and today's actual shortage. Theo averages the observed shortages for each prior streak. If a streak is unfamiliar he uses yesterday's shortage. He receives no drought countdown. This experiment assumes access to village-wide demand and stock.
+
+Mean absolute error in meals on days 2 to 30 of seeds 0 through 99, with 100 training months:
+
+| Test drought start | Yesterday | Up to three prior days | Theo |
+| --- | ---: | ---: | ---: |
+| Day 10 | 0.718 | 1.150 | 0.590 |
+| Day 20 | 0.632 | 1.050 | 0.522 |
+
+Both scenarios use five-day droughts. The seeds were held out from training but have been used in earlier project experiments. The result measures forecast accuracy only. The playable bakery still uses its original pricing algorithm.
