@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 636" width="1120" height="636" role="img"><title>System sequence  /  One pricing turn</title><rect width="1120" height="636" fill="#101F24"/>
+<text x="40" y="40.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#BDF177">GENESIS     /     03</text>
+<text x="40" y="90.2" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#F4F7F1">System sequence  /  One pricing turn</text>
+<rect x="75" y="114" width="200" height="44" fill="#1C323A" stroke="#BDF177" stroke-width="1.5"/>
+<text x="90" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#BDF177">Player</text>
+<path d="M175 158L175 512" stroke="#74979D" stroke-width="1.7" stroke-dasharray="6 5"/>
+<rect x="845" y="114" width="200" height="44" fill="#1C323A" stroke="#8ADBE5" stroke-width="1.5"/>
+<text x="860" y="142.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#8ADBE5">Genesis duel</text>
+<path d="M945 158L945 512" stroke="#74979D" stroke-width="1.7" stroke-dasharray="6 5"/>
+<path d="M175 210L945 210" stroke="#BDF177" stroke-width="1.7" />
+<path d="M935 215L945 210L935 205" stroke="#BDF177" fill="#BDF177" stroke-width="2"/>
+<text x="189" y="197.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#BDF177">Open You vs Theo with the selected seed</text>
+<path d="M945 265L175 265" stroke="#C2D3D3" stroke-width="1.7" stroke-dasharray="6 5"/>
+<path d="M185 260L175 265L185 270" stroke="#C2D3D3" fill="none" stroke-width="2"/>
+<text x="189" y="252.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Day 2 preview with stock, shopper budgets and rival prices</text>
+<path d="M175 320L945 320" stroke="#BDF177" stroke-width="1.7" />
+<path d="M935 325L945 320L935 315" stroke="#BDF177" fill="#BDF177" stroke-width="2"/>
+<text x="189" y="307.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#BDF177">Choose R55 per loaf</text>
+<path d="M945 375L175 375" stroke="#C2D3D3" stroke-width="1.7" stroke-dasharray="6 5"/>
+<path d="M185 370L175 375L185 380" stroke="#C2D3D3" fill="none" stroke-width="2"/>
+<text x="189" y="362.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Show sales, revenue, missed dinners and the next morning&#x27;s market</text>
+<path d="M175 430L945 430" stroke="#BDF177" stroke-width="1.7" />
+<path d="M935 435L945 430L935 425" stroke="#BDF177" fill="#BDF177" stroke-width="2"/>
+<text x="189" y="417.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#BDF177">Hold this price to the end</text>
+<path d="M945 485L175 485" stroke="#C2D3D3" stroke-width="1.7" stroke-dasharray="6 5"/>
+<path d="M185 480L175 485L185 490" stroke="#C2D3D3" fill="none" stroke-width="2"/>
+<text x="189" y="472.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#C2D3D3">Display final revenue, winner and missed dinners after day 30</text>
+<text x="40" y="560.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#FFD17A">BOUNDARY   /   PLAYER AND APPLICATION</text>
+<text x="40" y="598.65" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#F4F7F1">This path assumes a valid price and a completed first round. Dashed arrows show what the player sees.</text>
+</svg>

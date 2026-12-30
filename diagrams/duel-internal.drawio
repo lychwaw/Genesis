@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Internal sequence  /  Settling a valid price" id="genesis05">
+    <mxGraphModel page="1" pageWidth="1120" pageHeight="636" background="#101F24" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="brand" parent="1" vertex="1" value="GENESIS     /     05" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#BDF177;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="20" width="1000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" value="Internal sequence  /  Settling a valid price" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=32;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="64" width="1000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="duel" parent="1" vertex="1" style="fillColor=#1C323A;strokeColor=#BDF177;strokeWidth=1.5;">
+          <mxGeometry x="30" y="114" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="duelname" parent="1" vertex="1" value="Duel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#BDF177;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="45" y="121" width="176" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="duellife" parent="1" edge="1" style="strokeColor=#74979D;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="158" as="sourcePoint" />
+            <mxPoint x="130" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="learn" parent="1" vertex="1" style="fillColor=#1C323A;strokeColor=#8ADBE5;strokeWidth=1.5;">
+          <mxGeometry x="305" y="114" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="learnname" parent="1" vertex="1" value="PriceLearner" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#8ADBE5;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="320" y="121" width="176" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="learnlife" parent="1" edge="1" style="strokeColor=#74979D;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="405" y="158" as="sourcePoint" />
+            <mxPoint x="405" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="human" parent="1" vertex="1" style="fillColor=#1C323A;strokeColor=#FFD17A;strokeWidth=1.5;">
+          <mxGeometry x="590" y="114" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="humanname" parent="1" vertex="1" value="Player village" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#FFD17A;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="605" y="121" width="176" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="humanlife" parent="1" edge="1" style="strokeColor=#74979D;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="158" as="sourcePoint" />
+            <mxPoint x="690" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cpu" parent="1" vertex="1" style="fillColor=#1C323A;strokeColor=#FFD17A;strokeWidth=1.5;">
+          <mxGeometry x="880" y="114" width="200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cpuname" parent="1" vertex="1" value="CPU village" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#FFD17A;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="895" y="121" width="176" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cpulife" parent="1" edge="1" style="strokeColor=#74979D;strokeWidth=1.7;endArrow=none;endFill=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="158" as="sourcePoint" />
+            <mxPoint x="980" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a" parent="1" edge="1" style="strokeColor=#BDF177;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="204" as="sourcePoint" />
+            <mxPoint x="405" y="204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aname" parent="1" vertex="1" value="choose()" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#BDF177;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="144" y="171" width="256" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b" parent="1" edge="1" style="strokeColor=#C2D3D3;strokeWidth=1.7;endArrow=open;endFill=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="405" y="249" as="sourcePoint" />
+            <mxPoint x="130" y="249" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bname" parent="1" vertex="1" value="Price and reason" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="144" y="216" width="256" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" edge="1" style="strokeColor=#BDF177;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="294" as="sourcePoint" />
+            <mxPoint x="690" y="294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cname" parent="1" vertex="1" value="sell(player, price, shock) calls step()" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#BDF177;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="144" y="261" width="541" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d" parent="1" edge="1" style="strokeColor=#C2D3D3;strokeWidth=1.7;endArrow=open;endFill=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="339" as="sourcePoint" />
+            <mxPoint x="130" y="339" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dname" parent="1" vertex="1" value="Sales and decisions become the player receipt" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="144" y="306" width="541" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e" parent="1" edge="1" style="strokeColor=#BDF177;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="384" as="sourcePoint" />
+            <mxPoint x="980" y="384" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ename" parent="1" vertex="1" value="sell(cpu, ai_price, shock) calls step()" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#BDF177;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="144" y="351" width="831" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="f" parent="1" edge="1" style="strokeColor=#C2D3D3;strokeWidth=1.7;endArrow=open;endFill=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="429" as="sourcePoint" />
+            <mxPoint x="130" y="429" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fname" parent="1" vertex="1" value="Sales and decisions become the CPU receipt" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="144" y="396" width="831" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="g" parent="1" edge="1" style="strokeColor=#BDF177;strokeWidth=1.7;endArrow=block;endFill=1;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="481" as="sourcePoint" />
+            <mxPoint x="405" y="481" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gname" parent="1" vertex="1" value="observe(price, revenue)" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#BDF177;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="144" y="448" width="256" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="guard" parent="1" vertex="1" value="Only if the CPU had a chance to sell" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#FFD17A;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="435" y="463" width="430" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" parent="1" vertex="1" value="AFTER BOTH MARKETS CLOSE" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#FFD17A;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="540" width="1000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="detail" parent="1" vertex="1" value="Duel stores both receipts and the reason. The view then asks for the next preview, if one exists." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=19;fontColor=#F4F7F1;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="577" width="1000" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

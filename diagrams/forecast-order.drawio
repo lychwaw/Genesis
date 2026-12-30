@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="How Theo turns a forecast into bread" id="genesis02">
+    <mxGraphModel page="1" pageWidth="1120" pageHeight="636" background="#101F24" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="brand" parent="1" vertex="1" value="GENESIS     /     02" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#BDF177;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="20" width="1000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" value="How Theo turns a forecast into bread" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=32;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="64" width="1000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="past" parent="1" vertex="1" style="group;">
+          <mxGeometry x="40" y="130" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="past-box" parent="past" vertex="1" style="rounded=1;arcSize=14;fillColor=#1C323A;strokeColor=#BDF177;strokeWidth=1.3;">
+          <mxGeometry x="0" y="0" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="past0" parent="past" vertex="1" value="01   /   TRAINING" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#BDF177;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="8" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="past1" parent="past" vertex="1" value="Simulate 100 months" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="39" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="past2" parent="past" vertex="1" value="Use seeds 1000 to 1099." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="72" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="past3" parent="past" vertex="1" value="Observe daily shortages." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="96" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" parent="1" vertex="1" style="group;">
+          <mxGeometry x="405" y="130" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-box" parent="cache" vertex="1" style="rounded=1;arcSize=14;fillColor=#1C323A;strokeColor=#BDF177;strokeWidth=1.3;">
+          <mxGeometry x="0" y="0" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="cache0" parent="cache" vertex="1" value="02   /   SQLITE" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#BDF177;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="8" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cache1" parent="cache" vertex="1" value="Save the evidence" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="39" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cache2" parent="cache" vertex="1" value="Pair each prior streak with" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="72" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cache3" parent="cache" vertex="1" value="the next observed gap." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="96" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="1" vertex="1" style="group;">
+          <mxGeometry x="770" y="130" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="model-box" parent="model" vertex="1" style="rounded=1;arcSize=14;fillColor=#1C323A;strokeColor=#BDF177;strokeWidth=1.3;">
+          <mxGeometry x="0" y="0" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="model0" parent="model" vertex="1" value="03   /   MODEL" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#BDF177;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="8" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="model1" parent="model" vertex="1" value="Learn P75" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="39" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="model2" parent="model" vertex="1" value="Group gaps by streak and" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="72" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="model3" parent="model" vertex="1" value="take the 75th percentile." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="96" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="target" parent="1" vertex="1" style="group;">
+          <mxGeometry x="770" y="340" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="target-box" parent="target" vertex="1" style="rounded=1;arcSize=14;fillColor=#1C323A;strokeColor=#8ADBE5;strokeWidth=1.3;">
+          <mxGeometry x="0" y="0" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="target0" parent="target" vertex="1" value="04   /   TEST MONTH" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#8ADBE5;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="8" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="target1" parent="target" vertex="1" value="Set a target" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="39" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="target2" parent="target" vertex="1" value="Use the streak through" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="72" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="target3" parent="target" vertex="1" value="yesterday to predict today." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="96" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fund" parent="1" vertex="1" style="group;">
+          <mxGeometry x="405" y="340" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="fund-box" parent="fund" vertex="1" style="rounded=1;arcSize=14;fillColor=#1C323A;strokeColor=#FFD17A;strokeWidth=1.3;">
+          <mxGeometry x="0" y="0" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="fund0" parent="fund" vertex="1" value="05   /   AFTER RENT" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#FFD17A;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="8" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fund1" parent="fund" vertex="1" value="Check the budget" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="39" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fund2" parent="fund" vertex="1" value="Keep R105 in reserve." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="72" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fund3" parent="fund" vertex="1" value="Each extra loaf costs R15." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="96" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="act" parent="1" vertex="1" style="group;">
+          <mxGeometry x="40" y="340" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="act-box" parent="act" vertex="1" style="rounded=1;arcSize=14;fillColor=#1C323A;strokeColor=#FFD17A;strokeWidth=1.3;">
+          <mxGeometry x="0" y="0" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="act0" parent="act" vertex="1" value="06   /   MARKET" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#FFD17A;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="8" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="act1" parent="act" vertex="1" value="Bake and trade" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#F4F7F1;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="39" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="act2" parent="act" vertex="1" value="Add the batch to stock." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="72" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="act3" parent="act" vertex="1" value="Count missed dinners." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#C2D3D3;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="18" y="96" width="283" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="past-cache" source="past" target="cache" parent="1" edge="1" style="exitX=1;exitY=.5;entryX=0;entryY=.5;strokeColor=#C2D3D3;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cache-model" source="cache" target="model" parent="1" edge="1" style="exitX=1;exitY=.5;entryX=0;entryY=.5;strokeColor=#C2D3D3;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="model-target" source="model" target="target" parent="1" edge="1" style="exitX=.5;exitY=1;entryX=.5;entryY=0;strokeColor=#C2D3D3;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="target-fund" source="target" target="fund" parent="1" edge="1" style="exitX=0;exitY=.5;entryX=1;entryY=.5;strokeColor=#C2D3D3;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fund-act" source="fund" target="act" parent="1" edge="1" style="exitX=0;exitY=.5;entryX=1;entryY=.5;strokeColor=#C2D3D3;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" parent="1" vertex="1" value="WHAT THEO REMEMBERS" style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#FFD17A;fontStyle=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="540" width="1000" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="detail" parent="1" vertex="1" value="The next streak uses the current gap before extra baking. Leftovers still carry into the next day." style="text;html=0;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=19;fontColor=#F4F7F1;fontStyle=0;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="577" width="1000" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

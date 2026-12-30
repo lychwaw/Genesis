@@ -6,7 +6,7 @@ I beat Theo by R25. My village also missed two more dinners than his. I had been
 
 Genesis is a Python simulation of ten residents trading food over 30 days. You can run a bakery against a learning agent, inspect individual trades, or replay hundreds of villages to compare policies.
 
-[Read the study](STUDY.md) · [Reproduce the experiments](EXPERIMENTS.md) · [Read my playtest notes](ENGINEERING_LOG.md)
+[Study](STUDY.md) | [System design and UML](SYSTEM_DESIGN.md) · [Reproduce the experiments](EXPERIMENTS.md) · [Read my playtest notes](ENGINEERING_LOG.md)
 
 ## Try it in two minutes
 
@@ -35,6 +35,12 @@ In the command-line experiment, Theo estimated tomorrow's shortfall from earlier
 | Add two more loaves every day if affordable | 2,648 | 4,127 | 3,923 |
 
 With the late drought, matching the forecast reduced missed dinners by **24.1%**. In ordinary weather the daily buffer cost R42,945 across the villages and prevented zero missed dinners. These results depend on the simulation rules, including immediate production at R15 per loaf.
+
+## Inside the simulation
+
+![Market day from resident choices to dinner](diagrams/market-day.svg)
+
+[System sequence](SYSTEM_DESIGN.md#player-interaction) | [Class diagram](SYSTEM_DESIGN.md#class-responsibilities) | [Decisions and tests](SYSTEM_DESIGN.md#traceability) | [Editable diagrams](diagrams)
 
 ## Run the research scripts
 

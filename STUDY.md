@@ -10,20 +10,9 @@
 
 Start in [village.py](village.py). A `Resident` is a Python dataclass. Its fields describe one person's current state. A `Village` holds ten of these objects in a list. Calling `Village.step()` advances the same objects by one day. That matters because today's buyer can remember a good deal tomorrow.
 
-```mermaid
-flowchart TD
-    UI["Desktop controls"] --> V["Village.step"]
-    Duel["Duel.play"] --> V
-    Scripts["Experiment scripts"] --> V
-    V --> A["Work, harvest and rent"]
-    A --> B["Optional extra baking"]
-    B --> C["Queue buyers and compare offers"]
-    C --> D["Transfer money and meals"]
-    D --> E["Eat, update hunger and save"]
-    C --> DB[("SQLite")]
-    D --> DB
-    E --> DB
-```
+![One day from morning production to the evening snapshot](diagrams/market-day.svg)
+
+[Edit the daily flow in draw.io](diagrams/market-day.drawio) | [Explore the system sequence and classes](SYSTEM_DESIGN.md)
 
 [main.py](main.py) handles playback and the trade inspector. [bakery_view.py](bakery_view.py) draws the duel. The same engine settles trades when the experiments run without a window. Pixel positions have no influence on who gets bread.
 
@@ -147,6 +136,10 @@ On day 10 of seed 42, using the fewest-options queue, seven buyers bid R85–90.
 Across other markets the last quantity can reflect prices, order or both. Using missed dinners as the production target here would tell Theo to bake seven more loaves when six already went unsold.
 
 ### What does experience mean?
+
+![Theo learns from completed shortage streaks and checks cash before baking](diagrams/forecast-order.svg)
+
+[Edit the forecasting flow in draw.io](diagrams/forecast-order.drawio)
 
 A streak counts consecutive days of positive physical shortage through yesterday. For a sequence of shortages `0, 4, 7, 0, 3`, the streaks available when forecasting those days are `0, 0, 1, 2, 0`. In `examples` the generator yields a training pair **before** updating the streak. Updating first would leak today's outcome into its own prediction.
 
