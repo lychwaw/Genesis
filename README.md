@@ -69,3 +69,26 @@ Using seed 42 with adaptive prices off, press +1 day twice, then Inspect trades 
 Read the Price and Score columns separately. The buyer pays the lower of the bid and the asking price, provided the seller accepts. Each previous purchase from that seller reduces the ranking score by three points, up to twelve. Equal best scores trigger a seeded draw. Only sellers with surplus stock appear. Use the arrow keys to follow the remaining buyers. Close the inspector and press Play to resume.
 
 The decisions table stores the day's available offers as JSON, including unsuccessful bids. This lets you compare what buyers could choose with the final payments recorded in ledger. Earlier runs made before this feature have no decisions saved.
+
+## Who gets first choice of bread?
+
+Run `python allocation.py --drought-day 10` to compare two queues with the same starting seeds (0 through 99), fixed pricing rules and a drought on days 10 through 14. Run `python allocation.py` for the same comparison without drought.
+
+The game still uses hunger first. The experimental queue counts affordable sellers once at opening, then serves buyers with fewer options first. Hunger breaks ties. Each seller counts once regardless of stock quantity. The count can go stale as loaves sell.
+
+Across the 100 drought runs, missed dinners fell from 5,281 to 5,055. Missed dinners among residents who began the day at hunger 75 or above rose from 262 to 286. The cutoff is a reporting choice on the 0 to 100 scale. These are counts of missed dinners, not distinct residents or the probability of going hungry. The two policies can change how often residents reach 75. The timer includes the full daily simulation and SQLite writes.
+
+### Does moving urgent buyers to the front help?
+
+I wanted to keep hunger in the decision after seeing the trade-off in the first two queues. The override serves buyers at 75 or higher in descending hunger order. Everyone else follows the fewest-options rule. The cutoff is experimental. Codex implemented the comparison and tests.
+
+| Drought start | Queue | Missed dinners | Misses / resident-days starting at 75+ |
+| --- | --- | ---: | ---: |
+| Day 10 | Hunger | 5,281 | 262 / 1,075 |
+| Day 10 | Fewest or override | 5,055 | 286 / 1,113 |
+| Day 20 | Hunger | 5,406 | 391 / 1,379 |
+| Day 20 | Fewest or override | 5,136 | 413 / 1,445 |
+
+Run `python allocation.py --drought-day 20` for the later shock. Each resident contributes one day to the denominator each time they start a day at 75 or higher. Different queues can change who reaches that threshold.
+
+Comparing the buyer order recorded in daily decisions, the override changed 4 of 3,000 market days for the early drought and none for the late drought. Under fewest options, 281 of 286 early-drought scenario misses at 75+ occurred on days when nobody opened with spare food. For the later scenario, 140 of 413 occurred on empty markets and the other 273 happened after stock ran out. Queue priority alone cannot create stock. These findings cover seeds 0 through 99 under the current rules.

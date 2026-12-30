@@ -3,6 +3,9 @@ from dataclasses import dataclass, field, asdict
 from random import Random
 import json, sqlite3
 
+URGENT_HUNGER = 75
+QUEUES = ("hunger", "fewest", "override")
+
 ROSTER = [
     ("Zola","Farmer","Generous"), ("Theo","Baker","Ambitious"),
     ("Ava","Medic","Cautious"), ("Kofi","Farmer","Ambitious"),
@@ -43,8 +46,21 @@ class Resident:
             return "Volunteer", "I have savings. I'll cook for the village."
         return "Work", "I need wages for food and rent."
 
+def count_options(buyer, sellers, dry):
+    """Count affordable sellers with spare food at market opening."""
+    budget = Village.bid(buyer, dry)
+    count = 0
+    for s in sellers:
+        if s.floor <= budget:
+            count += 1
+    return count
+
+
 class Village:
-    def __init__(self, seed=42, path=":memory:", adaptive=False):
+    def __init__(self, seed=42, path=":memory:", adaptive=False, *, allocation="hunger"):
+        if allocation not in QUEUES:
+            raise ValueError(f"Choose an allocation from {QUEUES}")
+        self.allocation = allocation
         self.adaptive = adaptive
         self.seed, self.day, self.dry = seed, 0, 0
         self.people = [Resident(*r) for r in ROSTER]
@@ -60,7 +76,10 @@ class Village:
         CREATE TABLE IF NOT EXISTS decisions(run INT, day INT, buyer TEXT, bid INT,
         winner TEXT, offers TEXT, PRIMARY KEY(run,day,buyer));
         """)
-        self.run = self.db.execute("INSERT INTO runs(seed,adaptive) VALUES(?,?)",(seed,adaptive)).lastrowid
+        if "allocation" not in {row[1] for row in self.db.execute("PRAGMA table_info(runs)")}:
+            self.db.execute("ALTER TABLE runs ADD COLUMN allocation TEXT NOT NULL DEFAULT 'hunger'")
+        self.run = self.db.execute("INSERT INTO runs(seed,adaptive,allocation) VALUES(?,?,?)",
+                                   (seed,adaptive,allocation)).lastrowid
         self.save()
 
     def save(self):
@@ -128,10 +147,17 @@ class Village:
         self.prepare_market(self.people, rng, self.dry, self.pay, bakery_price)
         offered = [s for s in self.people if s.meals>1]
         self.bakery_stock = next((s.meals - 1 for s in offered if s.name == "Theo"), 0)
-        # Hungriest first, random ties. Repeat customers slightly prefer familiar sellers.
+        # Stable sorting preserves the seeded shuffle for exact ties.
         buyers = [p for p in self.people if not p.meals]
         rng.shuffle(buyers)
-        buyers.sort(key=lambda p:-p.hunger)
+        if self.allocation == "hunger":
+            buyers.sort(key=lambda p: -p.hunger)
+        else:
+            def priority(p):
+                if self.allocation == "override" and p.hunger >= URGENT_HUNGER:
+                    return (0, 0, -p.hunger)
+                return (1, count_options(p, offered, self.dry), -p.hunger)
+            buyers.sort(key=priority)
         for b in buyers:
             sellers = [s for s in self.people if s.meals>1]
             offer = self.bid(b, self.dry)
