@@ -43,7 +43,7 @@ def replay(decisions):
     return max(PRICES, key=lambda p: (p * wins[p], -p))
 
 
-def month(seed, length, policy, model, *, forecaster=None, budget=None, order_rule=None):
+def month(seed, length, policy, model, *, forecaster=None, budget=None, order_rule=None, drought_day=10):
     if order_rule is not None and (policy != "R55" or forecaster is not None):
         raise ValueError("Use one order rule at fixed R55.")
     remaining = budget
@@ -67,7 +67,7 @@ def month(seed, length, policy, model, *, forecaster=None, budget=None, order_ru
                 order = min(order, remaining // LOAF_COST)
             before = {p.name: (p.hunger, p.missed) for p in v.people}
             start = len(v.decisions)
-            shock = "Drought" if length and day == 10 else ""
+            shock = "Drought" if length and day == drought_day else ""
             v.step(shock, bakery_price=price, forecast=order, controlled=True,
                    drought_length=length or 5)
             if remaining is not None:

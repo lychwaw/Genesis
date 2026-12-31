@@ -16,6 +16,7 @@ Each section takes a few minutes. Read one, close the file and leave the next on
 12. [What a sold-out bakery misses](#12-what-a-sold-out-bakery-misses)
 13. [Five days with nothing to learn](#13-five-days-with-nothing-to-learn)
 14. [Same oven, same money](#14-same-oven-same-money)
+15. [What if the drought is early?](#15-what-if-the-drought-is-early)
 
 ## 1. Why Theo got day 15 wrong
 
@@ -381,6 +382,19 @@ GROUP BY policy, during_drought;
 ```
 
 Both baked 38 extra loaves. Theo baked 35 during the drought versus nine on schedule. He saved 26 dinners during the drought and lost one outside it. This compares timing rules. It doesn't isolate the value of bids alone. A stronger control would concentrate production around the usual drought dates without seeing bids.
+
+## 15. What if the drought is early?
+
+I worried that saving too much for tomorrow could make today worse. Run `python season.py`. One bakery schedules 38 extra loaves for days 10–16. Theo reacts to yesterday's sales and unmet bids. Both get R570 and neither sees the actual weather schedule. Each scenario reuses seeds 11000–11099. Droughts last three to seven days.
+
+| Start | Scheduled misses | Reactive misses | Scheduled burden | Reactive burden |
+|---|---:|---:|---:|---:|
+| Day 5 | 32.84 | 11.37 | 188.72 | 16.27 |
+| Day 10 | 14.23 | 13.66 | 22.76 | 23.78 |
+| Day 15 | 24.17 | 13.08 | 133.33 | 22.61 |
+| No drought | 4.45 | 3.14 | 6.00 | 4.21 |
+
+These are monthly averages. Burden sums squared daily burdens with half retained after eating. On day 10 starts, the calendar lost on missed meals but won on burden. With early drought both spent R570 and the calendar lost on misses in every pair. This tests a rigid calendar, not every form of planning.
 
 ## My next entry
 
