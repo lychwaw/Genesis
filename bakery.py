@@ -114,6 +114,7 @@ class Duel:
         if day > 30:
             return None
         dry = bool(self.player.dry or day == 10)
+        # Shallow copies. Keep the preview away from shared trust and memory.
         people = [replace(p) for p in self.player.people]
 
         def projected_payment(src, dst, amount, reason):
@@ -139,6 +140,7 @@ class Duel:
         ai_price, reason = self.learner.choose()
         human = sell(self.player, price, shock)
         ai = sell(self.cpu, ai_price, shock)
+        # A rejected offer counts as zero. An empty shelf tells us nothing about price.
         if ai.had_stock_at_market:
             self.learner.observe(ai.price, ai.revenue)
         else:

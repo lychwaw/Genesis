@@ -18,7 +18,7 @@ class Blend:
         self.history_error = self.reactive_error = 0.0
 
     def predict(self, history, yesterday):
-        # Equivalent to normalising each model's 1 / (1 + error) score.
+        # When yesterday's guess does worse, lean more on history.
         weight = (1 + self.reactive_error) / (2 + self.history_error + self.reactive_error)
         return floor(weight * history + (1 - weight) * yesterday + 0.5)
 

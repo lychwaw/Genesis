@@ -12,7 +12,7 @@ DB = Path(__file__).parent / "GenesisLab" / "schedule.sqlite"
 
 
 def even(day):
-    # Day one is setup. Difference successive cumulative whole-loaf targets.
+    # Round the running total so we don't lose loaves to rounding each day.
     if day == 1:
         return 0
     n = BUDGET // LOAF_COST

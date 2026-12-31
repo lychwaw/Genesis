@@ -176,8 +176,7 @@ class Village:
         if self.dry:
             self.events.append(f"Drought! Reduced harvest for {self.dry} more day(s) including today.")
         self.prepare_market(self.people, rng, self.dry, self.pay, bakery_price, draws=draws)
-        # Each resident needs one meal. Record the gap before today's intervention
-        # so a successful batch does not hide that day's need from tomorrow's model.
+        # Measure the shortage before extra bread hides it.
         self.base_gap = max(0, len(self.people) - sum(p.meals for p in self.people))
         self.extra_loaves = 0
         if forecast is not None:

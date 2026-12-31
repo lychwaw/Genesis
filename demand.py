@@ -8,6 +8,7 @@ from welfare import score
 
 def order_for(decisions, carried, include_unserved):
     sales = sum(d["winner"] == "Theo" for d in decisions)
+    # Someone who bought elsewhere already has dinner.
     unmet = sum(d["winner"] is None and d["buyer"] != "Theo" and d["bid"] >= 55
                 for d in decisions)
     target = sales + (unmet if include_unserved else 0)

@@ -17,7 +17,7 @@ def trace(days, alpha):
         equal = Blend(0).predict(h, y)
         adaptive = agent.predict(h, y)
         frozen = prior.predict(h, y)
-        # A single new relative error after two days of equal expert losses.
+        # The forecasts tied on penalty twice, then one did better.
         isolated = len(gaps) >= 3 and gaps[-3:-1] == [0, 0] and gaps[-1] != 0
         yield (row["day"], h, y, actual, equal, adaptive, frozen, isolated,
                loss(actual, adaptive) - loss(actual, equal),
