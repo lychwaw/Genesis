@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis / Two bakeries</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c181a;color:#f2f5ed;font:16px/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,95%);margin:22px auto}header,.row,nav,.stats,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.stats{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,34px);letter-spacing:-1px}h2{font-size:20px}
+small,.sub,summary{color:#b8cccb;font-size:14px}b.brand,#weather,.tag{font:bold 14px Consolas,monospace;letter-spacing:1px;color:#c4f487}
+button,select{border:1px solid #3a5557;color:inherit;background:#203638;border-radius:6px;font:600 15px inherit;font-family:inherit;font-size:15px;padding:8px 13px;cursor:pointer}
+button:hover,select:hover{border-color:#c4f487}button:disabled{opacity:.4;cursor:default}
+#play{background:#c4f487;color:#112222;min-width:95px;font-weight:bold}
+nav{margin:18px 0 10px}#day{font:bold 18px Consolas;margin-left:auto}
+input{width:100%;margin:0;accent-color:#c4f487;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+article{background:#152729;border-radius:12px;overflow:hidden;border-top:3px solid var(--color)}
+article:first-child{--color:#ffca77}article:last-child{--color:#baf28c}
+.pad{padding:13px 18px}.map{height:clamp(190px,20vw,245px);position:relative;background:url(data:image/png;base64,ART64) center center/100% 100%;image-rendering:pixelated}
+.dry .map{background-color:#edb169;background-blend-mode:luminosity}
+.person{position:absolute;transform:translate(-50%,-50%);font:bold 13px Consolas,monospace;text-align:center;white-space:nowrap;line-height:20px}
+.person span{padding:2px 5px;border-radius:3px;color:white;background:#122428;box-shadow:0 2px #0003}
+.person.miss span{background:#90271f;outline:1px solid #ffe0cd}
+.person i{display:block;width:13px;height:12px;background:#f3bb84;margin:0 auto 10px;box-shadow:inset 0 3px #201a19,-1px -1px #201a19,1px 1px #201a19,0 8px #214676}
+.miss i{box-shadow:inset 0 3px #201a19,-1px -1px #201a19,1px 1px #201a19,0 8px #9b3123}
+.total{font-weight:bold;color:var(--color);font-size:22px}.stats strong{display:block;font-size:22px}.stats{gap:6px}.stats small{display:block}
+.track{display:flex;gap:3px;height:50px;margin-top:8px}.track button{position:relative;flex:1;padding:0;border:none;border-radius:0;background:#263c3c}.track .drought{background:#654931}.track i{position:absolute;bottom:0;left:0;right:0;background:var(--color)}.track .active{outline:2px solid white}.track button:hover{outline:1px solid white}
+#story{font-size:19px;margin:10px 0}summary{cursor:pointer}details p{margin:8px 0;max-width:85ch}footer{margin:14px 0;color:#b8cccb;font-size:14px}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.map{height:230px}#day{margin-left:0}nav{gap:6px}button,select{padding:7px}.pad{padding:11px}.stats small{font-size:12px}.person{font-size:11px}}
+</style>
+<main>
+<header><div><b class="brand">GENESIS / EXPERIMENT REPLAY</b><h1>Same budget. Who gets dinner?</h1></div>
+<label>Village pair <select id="seed"></select></label></header>
+<p class="sub">R570 per bakery for extra bread · R15 to bake · R55 selling price · 30 days</p>
+<nav><button id="play">Play</button><button id="prev" aria-label="Previous day">−1 day</button><button id="next">+1 day</button><button id="shock">Drought</button><button id="end">Month end</button><select id="speed" aria-label="Speed"><option value="1200">1×</option><option value="600">2×</option><option value="240">5×</option></select><span id="day"></span><span id="weather"></span></nav>
+<input id="slider" aria-label="Village day" type="range" min="1" max="30" value="12">
+<div class="grid" id="panels"></div>
+<div class="row sub"><span>× Missed dinner tonight · Positions are illustrative</span><span>Bars show extra loaves per day · Brown marks drought · Click to jump</span></div>
+<p id="story" aria-live="polite"></p>
+<details><summary>What does Theo know? How fair is the comparison?</summary>
+<p>The schedule spreads 38 loaves across days 2–30. Theo targets yesterday’s sales plus other unsuccessful shoppers who bid at least R55, then subtracts spare bread carried over. Neither receives tomorrow’s weather. Both protect R105 in cash when ordering.</p>
+<p>Each pair uses matched random events, the same buying queue and the same weather. The drought starts on day 10. The playback shows recorded outcomes. Future bars are visible to you alone. Revenue excludes costs. A missed dinner is one resident going without a meal for one night.</p>
+<p id="summary"></p></details><footer id="all"></footer></main>
+<script>
+const {runs,names,budget}=/*DATA*/;
+const el=id=>document.getElementById(id), entries=Object.entries(runs), keys=['even','demand'];
+let day=12,timer=null;
+const sum=(rows,key)=>rows.reduce((n,r)=>n+(key==='missed'?r.people.length:r[key]),0);
+const coords=[[13,35],[36,51],[39,24],[63,31],[88,30],[12,69],[37,79],[63,72],[87,74],[57,53]];
+const maxLoaves=Math.max(1,...Object.values(runs).flatMap(p=>keys.flatMap(k=>p[k].map(r=>r.baked))));
+for(const [s,p] of entries)el('seed').add(new Option(s+' · '+p.length+' dry days',s));
+el('seed').value=runs[10014]?'10014':entries[0][0];
+function totals(p,k){let rows=p[k].slice(0,day);return ['missed','spent','earned','baked'].map(m=>sum(rows,m))}
+function panel(p,k){
+ const rows=p[k],now=rows[day-1], [misses,spent,earned,baked]=totals(p,k);
+ const people=names.map((n,i)=>{const m=now.people.includes(n);return `<div class="person ${m?'miss':''}" style="left:${coords[i][0]}%;top:${coords[i][1]}%"><i></i><span>${m?'× ':''}${n}</span></div>`}).join('');
+ const bars=rows.map((r,i)=>{const desc='Day '+(i+1)+' · '+r.baked+' extra · '+r.people.length+' missed';return `<button title="${desc}" aria-label="${desc}" data-day="${i+1}" class="${i>=9&&i<9+p.length?'drought':''} ${i===day-1?'active':''}"><i style="height:${100*r.baked/maxLoaves}%"></i></button>`}).join('');
+ return `<article><div class="pad row"><h2>${k==='even'?'Even schedule':'Theo · demand rule'}</h2><span class="total">${now.people.length} missed tonight</span></div>
+ <div class="map">${people}</div><div class="pad">
+ <div class="stats">${[['Extra today',now.baked],['Misses so far',misses],['Budget left','R'+(budget-spent)],['Revenue so far','R'+earned]].map(([l,v])=>`<div><small>${l}</small><strong>${v}</strong></div>`).join('')}</div>
+ <div class="track">${bars}</div><div class="row"><small>Day 1</small><small>${baked} extra loaves so far</small><small>30</small></div></div></article>`
+}
+function render(){
+ const p=runs[el('seed').value],dry=day>=10&&day<10+p.length;
+ el('panels').classList.toggle('dry',dry);el('weather').textContent=dry?'DROUGHT '+(day-9)+' / '+p.length:day<10?'BEFORE DROUGHT':'AFTER DROUGHT';
+ el('weather').style.color=dry?'#ffca77':'';el('day').textContent='Day '+day+' / 30';el('slider').value=day;
+ el('panels').innerHTML=keys.map(k=>panel(p,k)).join('');
+ el('prev').disabled=day===1;el('next').disabled=day===30;
+ const [a,b]=keys.map(k=>p[k][day-1].people);
+ const changed=(x,y)=>x.filter(n=>!y.includes(n)).join(', ')||'nobody';
+ const net=totals(p,'even')[0]-totals(p,'demand')[0];
+ el('story').textContent=(a.length===b.length&&a.every(n=>b.includes(n))?'Same people fed tonight.':'Ate only with Theo’s rule — '+changed(a,b)+'. Ate only on schedule — '+changed(b,a)+'.')+' Through day '+day+', Theo’s village has '+(net===0?'the same number of misses':Math.abs(net)+(net>0?' fewer':' more')+' missed meals')+'.';
+ el('play').textContent=timer?'Pause':day===30?'Restart':'Play';
+}
+function stop(){clearInterval(timer);timer=null}
+function jump(d){stop();day=Math.min(30,Math.max(1,d));render()}
+function play(){if(day===30)day=1;timer=setInterval(()=>{day++;if(day===30)stop();render()},Number(el('speed').value));render()}
+el('play').onclick=()=>timer?jump(day):play();
+el('slider').oninput=e=>jump(+e.target.value);el('seed').onchange=()=>jump(day);
+el('prev').onclick=()=>jump(day-1);el('next').onclick=()=>jump(day+1);el('shock').onclick=()=>jump(10);el('end').onclick=()=>jump(30);
+el('speed').onchange=()=>{if(timer){stop();play()}};
+el('panels').onclick=e=>{let b=e.target.closest('button');if(b)jump(+b.dataset.day)};
+const mean=(k,m)=>(entries.reduce((n,[s,p])=>n+sum(p[k],m),0)/entries.length).toFixed(2);
+el('all').textContent='Across '+entries.length+' pairs · Average monthly missed dinners — schedule '+mean('even','missed')+' / Theo '+mean('demand','missed');
+el('summary').textContent='Mean monthly extra baking cost — schedule R'+mean('even','spent')+', Theo R'+mean('demand','spent')+'. The two rules share a limit, not necessarily actual expenditure.';
+render()
+</script></html>
