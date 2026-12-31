@@ -14,6 +14,8 @@ Each section takes a few minutes. Read one, close the file and leave the next on
 10. [Same bread, different timing](#10-same-bread-different-timing)
 11. [Who went hungry twice?](#11-who-went-hungry-twice)
 12. [What a sold-out bakery misses](#12-what-a-sold-out-bakery-misses)
+13. [Five days with nothing to learn](#13-five-days-with-nothing-to-learn)
+14. [Same oven, same money](#14-same-oven-same-money)
 
 ## 1. Why Theo got day 15 wrong
 
@@ -344,6 +346,41 @@ Run `python demand.py`. Seeds 8000–8099 each face all three rules, with 20 vil
 Sales plus unmet bids reduced misses in every pair against sales alone. In village 8094, misses fell from 58 to 26 while spending rose from R150 to R570. The new rule almost exhausted the average budget. A useful next control is a simple schedule spending a similar amount without reading bids.
 
 The first two rules differ only in counting unmet bids. The village shortage rule orders the previous gap directly. All three act before today's market. No guarantee exists that buyers return, and a real bakery may never see rival sellers' unsuccessful customers.
+
+## 13. Five days with nothing to learn
+
+Theo tries R55 and earns nothing. Did shoppers reject his price? If nobody saw bread for sale, that zero tells him nothing about pricing. He skips the update. If buyers saw the offer and passed, the zero counts.
+
+Run `python price_memory.py`. Each learner gets its own village and sees only the outcome of its chosen price. Seeds 9000–9099 each run with and without drought on days 10–14. All three use the duel's five prices and exploration formula. The window keeps ten observed opportunities. Discounting multiplies both revenue totals and trial counts by 0.9 before adding the next observation. After ten updates, an old sale has about 35% of its original weight.
+
+| Memory | No drought | Drought month | Days 15–19 alone | Missed dinners in drought month |
+|---|---:|---:|---:|---:|
+| All observations | R1,505.65 | R1,302.95 | R265.85 | 38.16 |
+| Latest ten | R1,442.95 | R1,246.55 | R280.40 | 39.11 |
+| Discounted | R1,486.20 | R1,279.35 | R273.90 | 38.27 |
+
+Revenue is averaged across villages. Days 15–19 are included in the month. Local pricing and update time averaged about 9, 10 and 12 microseconds per day respectively, excluding the market simulation. Timings vary.
+
+Every drought bakery had zero spare bread on days 10–14. Its learning clock stopped. The ordinary village kept trading, so the two prices could diverge without the drought learner changing its mind. The first price difference therefore cannot measure adaptation speed here.
+
+The window earned R14.55 more during early recovery but R56.40 less over the month than full memory. It also trailed without drought. Keep the original learner for now. To study adaptation directly, change buyer budgets while keeping bread available and hide the change from Theo.
+
+## 14. Same oven, same money
+
+I wanted to know if Theo only helped because he spent more. Run `python schedule_study.py` to rebuild `GenesisLab/schedule.sqlite`. The even schedule spreads 38 extra loaves across days 2–30. Theo uses yesterday's sales and unsuccessful bids of at least R55, less spare inventory. Both have R570 and neither gets a weather forecast.
+
+Across seeds 10000–10099, average misses fell from 28.32 to 13.34. Theo spent R568.20 on average versus R570. He had fewer misses in all 100 pairs, including all 95 with identical spending.
+
+Try this on the seven-day drought in village 10014.
+
+```sql
+SELECT policy, day BETWEEN 10 AND 16 AS during_drought,
+       SUM(baked) AS extra_loaves, SUM(missed) AS missed_meals
+FROM daily WHERE seed = 10014
+GROUP BY policy, during_drought;
+```
+
+Both baked 38 extra loaves. Theo baked 35 during the drought versus nine on schedule. He saved 26 dinners during the drought and lost one outside it. This compares timing rules. It doesn't isolate the value of bids alone. A stronger control would concentrate production around the usual drought dates without seeing bids.
 
 ## My next entry
 

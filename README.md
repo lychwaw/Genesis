@@ -44,6 +44,14 @@ With the late drought, matching the forecast reduced missed dinners by 24.1%. In
 
 Run `python lab.py` and open `GenesisLab/experiment/index.html`. Change the drought duration, compare two policies and select a seed to see who missed dinner. The report includes a daily CSV download. [Methods, results and failure cases](LAB.md)
 
+### Replay two bakeries side by side
+
+Run `python schedule_study.py` to rebuild the 100 paired simulations in `GenesisLab/schedule.sqlite`. Then run `python replay.py` and open `GenesisLab/Genesis-Replay.html` locally. The replay starts on day 12 of seed 10014. Compare who missed dinner, then jump to month end to check what each bakery actually spent.
+
+The experiment compares an even baking schedule with a rule that reacts to yesterday's unmet demand. Both have R570 for extra bread. Neither sees tomorrow's weather. [How I compared the rules](READING.md#14-same-oven-same-money)
+
+Run `python price_memory.py` separately to compare three ways Theo remembers earlier prices. [Why empty shelves interrupted learning](READING.md#13-five-days-with-nothing-to-learn)
+
 ## Run the research scripts
 
 Run these from the repository root. The desktop game uses hunger-first trading and a separate price learner. The forecasting and production comparisons run in the terminal.
