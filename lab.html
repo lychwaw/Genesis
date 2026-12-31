@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis | Matched markets</title>
+<style>
+body{max-width:940px;margin:4vh auto;padding:0 4%;color:#202a2b;background:#fdfcf8;font:16px/1.55 system-ui}
+h1,h2{font:normal 2.35rem Georgia;margin:20px 0 8px}h2{font-size:1.55rem}
+nav,header{display:flex;flex-wrap:wrap;gap:16px;align-items:center}header{justify-content:space-between;border-bottom:1px solid;padding:10px 0}
+select,a{color:#125c57}select{font:inherit;padding:4px;background:white;border:1px solid #999}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px;border-bottom:1px solid #ddd;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{font-weight:500}section{overflow:auto}
+small,header{color:#536165}#chart{display:flex;align-items:center;height:144px;border-bottom:1px solid #999;gap:4px}
+.bar{flex:1;height:100%;display:flex;align-items:center;position:relative;background:linear-gradient(transparent 49.6%,#999 50%,transparent 50.4%)}
+.bar i{width:100%;position:absolute}#summary{max-width:80ch}
+</style>
+<header>Genesis / Market experiments <a href="daily.csv" download>Download daily observations</a></header>
+<h1>Who gets dinner?</h1>
+<nav><label>Drought <select id="weather"><option value="0">None</option><option value="5" selected>5 days</option><option value="7">7 days</option></select></label>
+<label>Seed <select id="seed"><option value="">All</option></select></label></nav>
+<p id="context"></p>
+<section><table><thead><tr><th>Policy</th><th>Missed meals</th><th>At 75+</th><th>Extra loaves</th><th>Revenue</th><th>Mean end cash</th></tr></thead><tbody id="body"></tbody></table></section>
+<small>Totals except closing cash. At 75+ counts missed meals when hunger began the day at 75 or higher. Revenue excludes expenses. Each extra loaf costs R15.</small>
+<h2>Compare the same villages</h2>
+<nav><label>From <select id="from"></select></label><label>To <select id="to"></select></label></nav>
+<p id="summary" aria-live="polite"></p>
+<div id="chart"></div>
+<small>One bar per seed in ascending order. Above zero means more missed meals, below means fewer. Hover or focus for counts. Select a seed above for individual outcomes.</small>
+<p id="people"></p>
+<details><summary>How the policies work</summary>
+<p>R55 fixes the price. Replay ranks prices by expected revenue using yesterday’s bids and rivals’ offers. Yesterday orders the last observed shortfall. P75 orders the 75th percentile of historical shortages following a streak like yesterday’s. Policies without a production term buy no extra loaves.</p>
+<p>All villages run for 30 days. Drought begins on day 10 when enabled. Training uses 100 five-day droughts. The simulations share random draws for matching events. These are model outcomes, not real market predictions.</p></details>
+<script>
+const rows=/*DATA*/;
+const el=id=>document.getElementById(id), unique=k=>[...new Set(rows.map(r=>r[k]))];
+for(const s of unique('seed'))el('seed').add(new Option(s,s));
+for(const id of ['from','to'])for(const p of unique('policy'))el(id).add(new Option(p,p));
+el('from').value='R55 + P75';el('to').value='Replay + P75';
+const sum=(rs,k)=>rs.reduce((a,r)=>a+r[k],0), money=n=>'R'+n.toLocaleString('en-ZA',{maximumFractionDigits:2});
+function update(){
+ const sample=rows.filter(r=>r.length===Number(el('weather').value)&&(!el('seed').value||r.seed===Number(el('seed').value)));
+ const get=p=>sample.filter(r=>r.policy===p), a=get(el('from').value),b=get(el('to').value);
+ el('context').textContent=a.length+' matched 30-day runs per policy. Each village has ten residents.';
+ el('body').innerHTML=unique('policy').map(p=>{const v=get(p);return '<tr>'+[p,sum(v,'missed'),sum(v,'urgent'),sum(v,'extra'),money(sum(v,'revenue')),money(sum(v,'cash')/v.length)].map(t=>'<td>'+t+'</td>').join('')+'</tr>'}).join('');
+ const changes=b.map((r,i)=>r.missed-a[i].missed),peak=Math.max(1,...changes.map(Math.abs));
+ const people=b.map((r,i)=>Object.keys({...r.people,...a[i].people}).map(n=>[n,(r.people[n]||0)-(a[i].people[n]||0)]).filter(x=>x[1]));
+ const hidden=changes.filter((d,i)=>d<0&&people[i].some(x=>x[1]>0)).length;
+ const delta=sum(b,'missed')-sum(a,'missed'),rev=sum(b,'revenue')-sum(a,'revenue');
+ el('summary').textContent=Math.abs(delta)+(delta>0?' more':' fewer')+' missed meals overall. Revenue change '+money(rev)+'. Fewer misses in '+changes.filter(x=>x<0).length+' runs, equal in '+changes.filter(x=>x===0).length+', more in '+changes.filter(x=>x>0).length+'. In '+hidden+' improved runs someone still missed more meals.';
+ el('chart').innerHTML=changes.map((d,i)=>'<div class="bar" tabindex="0" title="Seed '+a[i].seed+' / '+a[i].missed+' to '+b[i].missed+'"><i style="height:'+Math.max(1,48*Math.abs(d)/peak)+'%;'+(d>0?'bottom:50%;background:#a45636':'top:50%;background:#216e66')+'"></i></div>').join('');
+ el('people').textContent=a.length===1?'Change in missed meals by resident: '+(people[0].map(([n,d])=>n+' '+(d>0?'+':'')+d).join(', ')||'none'):'';
+}
+for(const id of ['weather','seed','from','to'])el(id).onchange=update;
+update();
+</script></html>

@@ -40,6 +40,10 @@ With the late drought, matching the forecast reduced missed dinners by 24.1%. In
 
 [System sequence](SYSTEM_DESIGN.md#player-interaction) | [Class diagram](SYSTEM_DESIGN.md#class-responsibilities) | [Decisions and tests](SYSTEM_DESIGN.md#traceability) | [Editable diagrams](diagrams)
 
+## Compare matched villages
+
+Run `python lab.py` and open `GenesisLab/experiment/index.html`. Change the drought duration, compare two policies and select a seed to see who missed dinner. The report includes a daily CSV download. [Methods, results and failure cases](LAB.md)
+
 ## Run the research scripts
 
 Run these from the repository root. The desktop game uses hunger-first trading and a separate price learner. The forecasting and production comparisons run in the terminal.

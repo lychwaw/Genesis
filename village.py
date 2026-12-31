@@ -20,6 +20,15 @@ def production_decision(cash, forecast, cost_per_loaf, reserve, buffer):
 
 QUEUES = ("hunger", "fewest", "override")
 
+
+class DailyDraws:
+    """Experiment only. A missing trade cannot shift another buyer's tie draw."""
+    def __init__(self, seed, day):
+        self.prefix = f"{seed}/{day}/"
+
+    def stream(self, event, *names):
+        return Random(self.prefix + "/".join((event, *names)))
+
 ROSTER = [
     ("Zola","Farmer","Generous"), ("Theo","Baker","Ambitious"),
     ("Ava","Medic","Cautious"), ("Kofi","Farmer","Ambitious"),
@@ -112,20 +121,22 @@ class Village:
             (self.run,self.day,src.name if src else "Town",dst.name if dst else "Town",amount,why))
 
     @staticmethod
-    def prepare_market(people, rng, dry, pay, bakery_price=None):
+    def prepare_market(people, rng, dry, pay, bakery_price=None, *, draws=None):
         """Apply work, harvest, rent and posted prices before any buyer acts."""
         for p in people:
-            p.action,p.reason = p.choose(rng)
+            p.action,p.reason = p.choose(draws.stream("action", p.name) if draws else rng)
             if p.action == "Rest":
                 p.energy = min(100,p.energy+55)
             else:
                 p.energy = max(0,p.energy-18)
                 if p.action == "Work":
-                    pay(None,p,rng.randint(80,130),"Wages")
+                    wage_rng = draws.stream("wage", p.name) if draws else rng
+                    pay(None,p,wage_rng.randint(80,130),"Wages")
                 elif p.action == "Volunteer":
                     p.meals += 2
                 else:
-                    p.meals += rng.randint(0,1) if dry else rng.randint(2,4)
+                    harvest = draws.stream("harvest", p.name) if draws else rng
+                    p.meals += harvest.randint(0,1) if dry else harvest.randint(2,4)
             pay(p,None,min(35,p.cash),"Rent")
         for s in people:
             s.sales = 0
@@ -139,20 +150,24 @@ class Village:
     def bid(buyer, dry):
         return min(buyer.cash, 55 + buyer.hunger + (30 if dry else 0))
 
-    def step(self, shock="", target=0, *, bakery_price=None, forecast=None, buffer=0):
+    def step(self, shock="", target=0, *, bakery_price=None, forecast=None, buffer=0,
+             controlled=False, drought_length=5):
         """A posted price, when supplied, replaces both ask and floor for Theo."""
         if bakery_price is not None and (type(bakery_price) is not int or bakery_price < 1):
             raise ValueError("The bakery must post a positive whole-rand price.")
         if self.day >= 30:
             return False
+        if shock == "Drought" and (type(drought_length) is not int or drought_length < 1):
+            raise ValueError("Drought length must be a positive integer.")
         if forecast is not None:
             production_decision(0, forecast, LOAF_COST, CASH_RESERVE, buffer)
         self.day += 1
         day = self.day
         self.events = []
         rng = Random(self.seed * 100 + day)
+        draws = DailyDraws(self.seed, day) if controlled else None
         if shock == "Drought":
-            self.dry = 5
+            self.dry = drought_length
         elif shock == "Windfall":
             p = self.people[target]
             self.pay(None,p,10000,"Windfall")
@@ -160,7 +175,7 @@ class Village:
             p.remember(day,"Won R10,000.")
         if self.dry:
             self.events.append(f"Drought! Reduced harvest for {self.dry} more day(s) including today.")
-        self.prepare_market(self.people, rng, self.dry, self.pay, bakery_price)
+        self.prepare_market(self.people, rng, self.dry, self.pay, bakery_price, draws=draws)
         # Each resident needs one meal. Record the gap before today's intervention
         # so a successful batch does not hide that day's need from tomorrow's model.
         self.base_gap = max(0, len(self.people) - sum(p.meals for p in self.people))
@@ -177,7 +192,10 @@ class Village:
         self.bakery_stock = next((s.meals - 1 for s in offered if s.name == "Theo"), 0)
         # Stable sorting preserves the seeded shuffle for exact ties.
         buyers = [p for p in self.people if not p.meals]
-        rng.shuffle(buyers)
+        if draws:
+            buyers.sort(key=lambda p: draws.stream("queue", p.name).random())
+        else:
+            rng.shuffle(buyers)
         if self.allocation == "hunger":
             buyers.sort(key=lambda p: -p.hunger)
         else:
@@ -198,7 +216,8 @@ class Village:
                 offers.append(dict(name=s.name, ask=s.ask, floor=s.floor,
                                    price=price, bonus=bonus, score=score))
                 if score is not None:
-                    quotes.append((score,rng.random(),price,s))
+                    tie = draws.stream("tie", b.name, s.name) if draws else rng
+                    quotes.append((score,tie.random(),price,s))
             # Capture the actual choices before stock and relationships change.
             best = min(quotes, default=None, key=lambda q:q[:2])
             winner = best[3].name if best else None
