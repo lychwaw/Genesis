@@ -151,7 +151,7 @@ class Village:
         return min(buyer.cash, 55 + buyer.hunger + (30 if dry else 0))
 
     def step(self, shock="", target=0, *, bakery_price=None, forecast=None, buffer=0,
-             controlled=False, drought_length=5):
+             controlled=False, drought_length=5, relief=None):
         """A posted price, when supplied, replaces both ask and floor for Theo."""
         if bakery_price is not None and (type(bakery_price) is not int or bakery_price < 1):
             raise ValueError("The bakery must post a positive whole-rand price.")
@@ -203,6 +203,8 @@ class Village:
                     return (0, 0, -p.hunger)
                 return (1, count_options(p, offered, self.dry), -p.hunger)
             buyers.sort(key=priority)
+        if relief and self.bakery_stock:
+            relief.prioritise(buyers)
         for b in buyers:
             sellers = [s for s in self.people if s.meals>1]
             offer = self.bid(b, self.dry)
@@ -210,9 +212,10 @@ class Village:
             offers = []
             for s in sellers:
                 bonus = min(12,3*b.trust.get(s.name,0))
-                price = min(s.ask,offer) if offer >= s.floor else None
+                floor = relief.floor(b.name, s.floor) if relief and s.name == "Theo" else s.floor
+                price = min(s.ask,offer) if offer >= floor else None
                 score = price - bonus if price is not None else None
-                offers.append(dict(name=s.name, ask=s.ask, floor=s.floor,
+                offers.append(dict(name=s.name, ask=s.ask, floor=floor,
                                    price=price, bonus=bonus, score=score))
                 if score is not None:
                     tie = draws.stream("tie", b.name, s.name) if draws else rng
